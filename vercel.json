@@ -1,1 +1,14 @@
-{ "cleanUrls": true, "trailingSlash": false }
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/analysis",
+      "destination": "/api/analysis"
+    },
+    {
+      "source": "/analysis.html",
+      "destination": "/api/analysis"
+    }
+  ]
+}
