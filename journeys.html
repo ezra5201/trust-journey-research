@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Journeys</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:0 0 16px;font-size:.88rem}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-size:.85rem;padding:6px 12px;border:0;background:var(--card);color:var(--fg);cursor:pointer}
+.seg button.on{background:var(--accent);color:var(--accent-fg)}
+.seg button:disabled{opacity:.45;cursor:default}
+.jour{background:var(--viz-surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px;color:var(--ink)}
+.jour h2{font-family:var(--display);font-size:1.35rem;font-weight:600;margin:0 0 2px;color:var(--ink)}
+.jour .sub{color:var(--ink-2);font-size:.9rem;margin:0 0 10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
+.chips button{font:inherit;font-size:.8rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--viz-surface);color:var(--ink-2);cursor:pointer}
+.chips button.on{border-color:var(--s1);background:var(--s1);color:#fff}
+.chips button.real{border-style:dashed}
+.chips .all{color:var(--accent);border-color:transparent;background:transparent}
+.ins{font-size:.88rem;margin:12px 0 0;padding-left:18px}
+.ins li{margin:3px 0}
+.ins b{font-weight:600}
+.note{font-size:.8rem;color:var(--ink-muted);margin-top:8px}
+.map{overflow-x:auto;margin-top:8px}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:8px;min-width:880px}
+.stage h4{font-family:var(--display);font-weight:600;font-size:.95rem;margin:0 0 4px}
+.stage .when{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.lane{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:.88rem;min-height:64px}
+.lane .k{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.lane.gap{background:var(--warn-bg);border-color:transparent;color:var(--warn)}
+.lane ul{margin:0;padding-left:16px}
+.lanes-key{display:flex;gap:16px;font-size:.78rem;color:var(--muted);margin:10px 0 0}
+.lanes-key i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--warn-bg);border:1px solid var(--warn);vertical-align:middle;margin-right:6px}
+.detail{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.detail h3{font-family:var(--display);margin:0 0 6px}
+</style>
+<script src="/nav.js" defer></script>
+<script src="/spec.js"></script>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h1>Journeys</h1><nav><a href="/">Home</a><a href="/survey">Survey</a><a href="/analysis">Analysis</a><a href="/journeys" class="on">Journeys</a></nav></div>
+<div id="app"><p class="muted">Loading…</p></div>
+</div>
+<script src="/shared.js"></script>
+<script>
+(function(){
+const {SPEC,L,measures,stages,stageLabel,stageText,keys,helpRows,esc,lab,labs,num,mean,fmt1,count,openText,load,loadSim}=TJ;
+const T=(R,k)=>num(R[k]);
+const measuresFor=path=>measures.filter(m=>!m[2]||path==='helper');
+// overall trust for one respondent at each of the three stages = mean of the measures asked on that path
+const overall=(R,path)=>stages.map((st,i)=>mean(measuresFor(path).map(m=>T(R,keys(m[0])[i]))));
+const STAGE_X=['Before','Right after','Future'],STAGE_LONG=['before the scam','right after the scam','a similar scam in the future'];
+let SIM=[],REAL=[],source='sim',dbMsg='';
+const over={victim:new Set(),helper:new Set()};
+function dataset(){return source==='sim'?SIM:source==='real'?REAL:SIM.concat(REAL)}
+
+// ---- the dip curve with superimposed individuals ----
+function dipCurve(rows,sel,path,opts={}){
+const W=820,H=330,pl=70,pr=230,pt=58,pb=66,iw=W-pl-pr,ih=H-pt-pb;
+const xs=[0.06,0.5,0.94].map(f=>pl+iw*f);
+const y=v=>pt+ih*(1-v/10);
+const c=(a,b)=>`C ${a[0]+(b[0]-a[0])*0.5} ${a[1]} ${a[0]+(b[0]-a[0])*0.5} ${b[1]} ${b[0]} ${b[1]}`;
+const pathOf=P=>`M ${P[0][0]} ${P[0][1]} ${c(P[0],P[1])} ${c(P[1],P[2])}`;
+const vals=stages.map((st,i)=>mean(rows.map(r=>overall(r.R,path)[i])));
+const P=vals.map((v,i)=>[xs[i],y(v==null?0:v)]);
+const comps=measuresFor(path).map(m=>({n:m[1],v:keys(m[0]).map(k=>mean(rows.map(r=>T(r.R,k))))}));
+let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(opts.label||'Trust journey')}" style="display:block">`;
+[[0.06,0.5,'the scam & discovery'],[0.5,0.94,'recovery, and what comes next']].forEach(b=>{s+=`<rect x="${pl+iw*b[0]}" y="${pt-10}" width="${iw*(b[1]-b[0])}" height="${ih+10}" fill="var(--grid)" opacity=".35"/><text x="${pl+iw*(b[0]+b[1])/2}" y="${pt+ih+32}" font-size="10.5" text-anchor="middle" fill="var(--ink-muted)" font-style="italic">${esc(b[2])} · not measured</text>`});
+[0,5,10].forEach(g=>{s+=`<line x1="${pl}" x2="${pl+iw}" y1="${y(g)}" y2="${y(g)}" stroke="var(--axis)" stroke-width="${g?1:1.5}" stroke-dasharray="${g?'3 4':''}"/>`});
+s+=`<text x="${pl-10}" y="${y(10)+4}" font-size="11" text-anchor="end" fill="var(--ink-muted)">higher trust</text><text x="${pl-10}" y="${y(0)+4}" font-size="11" text-anchor="end" fill="var(--ink-muted)">lower trust</text>`;
+const cl=[];
+comps.forEach(cp=>{if(cp.v.some(x=>x==null))return;const Q=cp.v.map((x,i)=>[xs[i],y(x)]);
+s+=`<path d="${pathOf(Q)}" fill="none" stroke="var(--ink-muted)" stroke-width="1" opacity=".55"><title>${esc(cp.n)}: ${cp.v.map(fmt1).join(' → ')}</title></path>`;
+cl.push({y:Q[2][1]+3.5,t:`${cp.n} ${fmt1(cp.v[2])}`,c:'var(--ink-muted)'})});
+const labels=[];
+sel.forEach(r=>{const v=overall(r.R,path);if(v.some(x=>x==null))return;const Q=v.map((x,i)=>[xs[i],y(x)]);
+s+=`<path d="${pathOf(Q)}" fill="none" stroke="var(--s1)" stroke-width="1.8" opacity=".75"><title>${esc(r.tester)}</title></path>`;
+Q.forEach((q,i)=>{s+=`<circle cx="${q[0]}" cy="${q[1]}" r="3" fill="var(--s1)"><title>${esc(r.tester)}, ${STAGE_X[i]}: ${fmt1(v[i])}</title></circle>`});
+labels.push({y:Q[2][1]+4,t:r.tester,c:'var(--s1)'})});
+if(rows.length){s+=`<path d="${pathOf(P)}" fill="none" stroke="var(--s2)" stroke-width="3.5" stroke-linecap="round"/>`;
+P.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="var(--s2)" stroke="var(--viz-surface)" stroke-width="2.5"/>`;
+const lx=p[0],ly=p[1]-22;s+=`<rect x="${lx-58}" y="${ly-26}" width="116" height="32" rx="8" fill="var(--viz-surface)" stroke="var(--line)"/><text x="${lx}" y="${ly-12}" font-size="10.5" text-anchor="middle" fill="var(--ink-2)">${STAGE_LONG[i]}</text><text x="${lx}" y="${ly+1}" font-size="13" font-weight="600" text-anchor="middle" fill="var(--ink)">${fmt1(vals[i])}</text>`;
+s+=`<text x="${p[0]}" y="${pt+ih+17}" font-size="12" text-anchor="middle" fill="var(--ink-2)">${STAGE_X[i]}</text>`});
+if(vals[1]<vals[0]&&vals[1]<vals[2])s+=`<text x="${P[1][0]}" y="${P[1][1]+36}" font-size="12" text-anchor="middle" fill="var(--s2)" font-style="italic">the dip: ${fmt1(vals[1]-vals[0])}</text>`}
+const all=cl.concat(labels).sort((a,b)=>a.y-b.y);for(let i=1;i<all.length;i++)if(all[i].y-all[i-1].y<11.5)all[i].y=all[i-1].y+11.5;
+all.forEach(l=>{s+=`<text x="${xs[2]+12}" y="${l.y}" font-size="10.5" fill="${l.c}">${esc(l.t.length>34?l.t.slice(0,33)+'…':l.t)}</text>`});
+return s+'</svg>';
+}
+
+function insights(rows,path){
+const n=rows.length,R=rows.map(r=>r.R),out=[];if(!n)return out;
+const m=k=>mean(R.map(x=>T(x,k)));
+const d=measuresFor(path).map(mm=>{const ks=keys(mm[0]);return {nm:mm[1],b:m(ks[0]),a:m(ks[1]),f:m(ks[2])}}).filter(x=>x.b!=null&&x.a!=null);
+const drop=d.slice().sort((x,y)=>(x.a-x.b)-(y.a-y.b))[0];
+if(drop)out.push([`Biggest hit: ${drop.nm}`,`${fmt1(drop.b)} before, ${fmt1(drop.a)} right after.`]);
+const notBack=d.filter(x=>x.f!=null&&x.f<x.b-0.5).map(x=>x.nm);
+out.push(notBack.length?[`Would still trust less than before a similar scam: ${notBack.join(', ')}`,`more than half a point below the pre-scam level.`]:['For every measure, trust in a future scam is back within half a point of before','']);
+const grown=d.filter(x=>x.f!=null&&x.f>x.b+0.5).map(x=>x.nm);
+if(grown.length)out.push([`Would trust more than before: ${grown.join(', ')}`,'']);
+const alone=R.filter(x=>!x.scam_involved||!x.scam_involved.some(c=>['2','3','4','5','6','7'].includes(c))).length;
+out.push([`${alone} of ${n} recovered with no person or institution involved`,'']);
+const rated=helpRows.map(h=>{const vals=R.map(x=>T(x,'ecohelp_'+h[0])).filter(v=>v!=null);return {n:h[2],k:vals.length,m:mean(vals)}}).filter(x=>x.k);
+if(rated.length){const best=rated.slice().sort((a,b)=>b.m-a.m)[0],worst=rated.slice().sort((a,b)=>a.m-b.m)[0];
+out.push([`Rated most helpful: ${best.n} (${fmt1(best.m)} of 5)`,worst.n!==best.n?`least helpful: ${worst.n} (${fmt1(worst.m)} of 5).`:''])}
+const q=R.filter(x=>openText(x.response_open)).length;out.push([`${q} of ${n} said what groups could do differently, in their own words`,'']);
+return out;
+}
+
+// ---- individual journey map ----
+const li=a=>a.length?'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'';
+const lane=(k,content,gapMsg)=>content?`<div class="lane"><div class="k">${esc(k)}</div>${content}</div>`:`<div class="lane gap"><div class="k">${esc(k)}</div>${esc(gapMsg||'Not captured')}</div>`;
+function journeyMap(r){
+const R=r.R,V=r.path==='victim',tr=k=>T(R,k);
+const aw=V?'scam_aware':'scam_aware_h';
+const groupsAware=labs(aw,R.scam_aware),groupsInv=labs(aw,R.scam_involved);
+const tl=i=>measuresFor(r.path).map(m=>`${m[1]}: ${fmt1(tr(keys(m[0])[i]))}`).join('<br>');
+const help=helpRows.filter(h=>R['ecohelp_'+h[0]]!=null).map(h=>`${h[2]}: ${lab('helpful',R['ecohelp_'+h[0]])}`);
+const traits=[['eco_responsetrait_first','traitsPos'],['eco_responsetrait_second','traitsPos'],['eco_responsetrait_last','traitsNeg'],['eco_responsetrait_secondtolast','traitsNeg']].filter(([k])=>R[k]).map(([k,m])=>`${k.replace('eco_responsetrait_','')}: ${labs(m,R[k]).join(', ')}`);
+const stagesV=[
+{t:'Before',w:'Life before the scam',lanes:[['What happened',`${V?'Respondent':'Victim'} was ${esc(lab('scam_age_victim',V?R.scam_age_victim:R.scam_ageofvictim_helper))} when the scam happened.${!V?' Respondent is a '+esc(lab('scam_helper_relationship',R.scam_helper_relationship)).toLowerCase()+' of the victim.':''}`],['People & institutions',null,'Survey does not ask about relationships before the scam'],['Trust (before)',tl(0)]]},
+{t:'The scam',w:'What happened',lanes:[['Type',li(labs('scam_victim_type',R.scam_victim_type).concat(R.scam_victim_type_t?[R.scam_victim_type_t]:[]))||null,'Scam type not answered'],['Timing',V?`Scams in the last 5 years: ${esc(lab('scam_start_victim',R.scam_start_victim))}. Discovered: ${esc(lab('scam_discover_victim',R.scam_discover_victim))}.`:`Scams helped with in the last 5 years: ${esc(lab('scam_time_helper',R.scam_time_helper))}.`],['How it unfolded',null,'Survey does not ask how the scam unfolded or how it was discovered']]},
+{t:'Who knew',w:'Disclosure',lanes:[['Aware of the scam',li(groupsAware)||null,'Not answered'],['Impact',li(labs('scam_outcome',R.scam_outcome).concat(R.scam_outcome_t?[R.scam_outcome_t]:[]))||null,'Not answered'],['Impact, in their words',openText(R.impact_open)?`<em>“${esc(openText(R.impact_open))}”</em>`:null,'Open-ended question skipped']]},
+{t:'Response & recovery',w:'Who helped, how well',lanes:[['Involved in recovery',li(groupsInv)||null,groupsAware.length?'Nobody involved, or not asked':'Not reached'],['Helpfulness',li(help)||null,'Helpfulness grid skipped: no group was involved'],['What they did, or did not do',li(traits)||null,'No response characteristics captured'],['Other positive impact',li(labs('ecohelp_other',R.ecohelp_other).concat(R.ecohelp_other_t?[R.ecohelp_other_t]:[]))||null,'Not answered'],['About the response',openText(R.ecohelp_additional)?`<em>“${esc(openText(R.ecohelp_additional))}”</em>`:null,'Open-ended question skipped'],['Trust (right after)',tl(1)]]},
+{t:'Looking ahead',w:'A similar scam in the future',lanes:[['Trust (future)',tl(2)],['What could be done differently',openText(R.response_open)?`<em>“${esc(openText(R.response_open))}”</em>`:null,'Open-ended question skipped'],['Follow-up',`Interview: ${esc(lab('yn',R.qual_willing))}${R.qual_dyad?`. Counterpart might join: ${esc(lab('yn',R.qual_dyad))}`:''}`]]}];
+return `<div class="map"><div class="stages">`+stagesV.map(s=>`<div class="stage"><div class="when">${esc(s.w)}</div><h4>${esc(s.t)}</h4>`+s.lanes.map(l=>lane(l[0],l[1],l[2])).join('')+`</div>`).join('')+`</div></div><div class="lanes-key"><span><i></i>Where the survey captured nothing for this person</span></div>`;
+}
+
+function journeyBlock(path,title,blurb){
+const rows=dataset().filter(r=>r.path===path),sel=rows.filter(r=>over[path].has(r.id));
+const n=rows.length,nsim=rows.filter(r=>r.sim).length;
+let h=`<section class="jour"><h2>${esc(title)}</h2><p class="sub">${esc(blurb)} ${n?`Aggregate of ${n} ${source==='both'?`(${nsim} sample, ${n-nsim} real)`:source==='sim'?'sample':'real'} responses: overall trust in orange (the mean of the ${measuresFor(path).length} trust measures), each measure as a thin grey line; superimposed surveys in blue.`:'No responses in this source yet.'}</p>`;
+if(!n)return h+`</section>`;
+h+=dipCurve(rows,sel,path,{label:title});
+h+=`<div class="chips"><span class="muted" style="font-size:.8rem;align-self:center">Superimpose:</span><button class="all" data-p="${path}" data-act="none">clear</button>`+rows.map(r=>`<button data-p="${path}" data-id="${r.id}" class="${over[path].has(r.id)?'on':''}${r.sim?'':' real'}" title="${esc(r.tester||'')}">${esc(r.tester||'#'+r.id)}</button>`).join('')+`</div>`;
+h+=`<ol class="ins">`+insights(rows,path).map(([a,b])=>`<li><b>${esc(a)}</b>${b?` <span class="muted">${esc(b)}</span>`:''}</li>`).join('')+`</ol>`;
+if(sel.length){const r=sel[sel.length-1];h+=`<div class="detail"><h3>${esc(r.tester)} <span class="muted" style="font-weight:400;font-size:.85rem">· ${r.sim?'sample':'real'} · #${r.id}</span></h3>${journeyMap(r)}</div>`}
+return h+`</section>`;
+}
+
+function draw(){
+const app=document.getElementById('app');
+let h=`<div class="ctl"><span class="seg">${[['sim',`Sample data (${SIM.length})`],['real',`Our responses (${REAL.length})`],['both','Both']].map(([k,l])=>`<button data-s="${k}" class="${source===k?'on':''}" ${k!=='sim'&&!REAL.length?'disabled':''}>${l}</button>`).join('')}</span>
+${dbMsg?`<span class="muted">${esc(dbMsg)}</span>`:''}</div>`;
+h+=journeyBlock('victim','The victim journey','Trust in one’s own judgment and in each group, before the scam, right after it, and if a similar scam happened in the future, for people scammed at 50 or older.');
+h+=journeyBlock('helper','The helper journey','The same three stages, for people who helped a victim recover in a personal capacity.');
+h+=`<p class="note">Sample data are 20 hypothetical responses written to be plausible and varied, labeled V01–V10 and H01–H10, in the ${esc(SPEC.meta.build)} format. Real responses appear under "Our responses" as soon as they are saved from the survey. The grey bands are stages the survey names but does not measure; the survey records trust at three stages only: ${esc(stageText.before)}, ${esc(stageText.after)}, ${esc(stageText.future)}.</p>`;
+app.innerHTML=h;
+app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{source=b.dataset.s;draw()});
+app.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(b.dataset.act==='none')over[p].clear();else{const id=+b.dataset.id;over[p].has(id)?over[p].delete(id):over[p].add(id)}draw()});
+}
+Promise.all([loadSim(),load().catch(e=>{dbMsg=e&&e.notReady?'Database not connected yet; real responses will appear here once it is.':'';return []})]).then(([sim,real])=>{SIM=sim;REAL=real;if(REAL.length)source='both';draw()});
+})();
+</script>
+</body>
+</html>

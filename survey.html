@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scam Experience Survey</title>
+<meta name="description" content="Understanding the Impact of Scams on Our Communities. Team test version, October 26 draft.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+--bg:#f6f7f4; --card:#ffffff; --fg:#1f2a2e; --muted:#5e6b70; --line:#d9dfdc;
+--accent:#1f6f78; --accent-fg:#ffffff; --soft:#e4f0f0; --warn:#9a4a2a; --note:#6b5a30; --note-bg:#fbf4e2;
+--display:"Fraunces",Georgia,serif; --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+--bg:#131a1c; --card:#1c2528; --fg:#e8ecea; --muted:#9aa8ab; --line:#33403f;
+--accent:#6fc3c9; --accent-fg:#0f1e20; --soft:#1f3537; --warn:#e2956f; --note:#e0c98a; --note-bg:#2a2616; color-scheme:dark}}
+:root[data-theme="dark"]{
+--bg:#131a1c; --card:#1c2528; --fg:#e8ecea; --muted:#9aa8ab; --line:#33403f;
+--accent:#6fc3c9; --accent-fg:#0f1e20; --soft:#1f3537; --warn:#e2956f; --note:#e0c98a; --note-bg:#2a2616; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;padding:16px 16px 48px}
+.wrap{max-width:660px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+header h1{font-family:var(--display);font-weight:600;font-size:1.1rem;margin:0;line-height:1.3}
+.tools{display:flex;gap:8px;align-items:center;font-size:.8rem;color:var(--muted)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:8px}
+#sync{display:flex;align-items:center;gap:8px;font-size:.82rem;margin:0 0 14px;min-height:22px;color:var(--muted)}
+#sync .ic{flex:none;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;background:var(--muted)}
+#sync.good{color:#1b7f3b}#sync.good .ic{background:#1b7f3b}
+#sync.bad{color:#c62828;font-weight:600}#sync.bad .ic{background:#c62828}
+#sync.wait .ic{animation:spin 1s linear infinite;background:transparent;border:2px solid var(--line);border-top-color:var(--accent)}
+#sync button{font:inherit;font-size:.8rem;color:inherit;background:none;border:1px solid currentColor;border-radius:999px;padding:1px 10px;cursor:pointer}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #sync.good{color:#7fdc9a}:root:not([data-theme="light"]) #sync.bad{color:#ff8a8a}}
+:root[data-theme="dark"] #sync.good{color:#7fdc9a}:root[data-theme="dark"] #sync.bad{color:#ff8a8a}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+details.def{margin:0 0 14px;font-size:.9rem;color:var(--muted)}
+details.def summary{cursor:pointer;color:var(--accent);font-weight:500}
+details.def .body{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:8px;color:var(--fg)}
+details.def p{margin:0 0 8px}details.def ul{margin:0;padding-left:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 20px}
+.section{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.var{font-family:ui-monospace,Menlo,monospace;font-size:.72rem;color:var(--accent);background:var(--soft);padding:2px 6px;border-radius:4px;margin-left:6px;display:none;text-transform:none;letter-spacing:0}
+.debug .var{display:inline-block}
+.note{display:none;background:var(--note-bg);color:var(--note);font-size:.8rem;padding:8px 10px;border-radius:6px;margin:0 0 14px;white-space:pre-wrap}
+.debug .note{display:block}
+.q{font-family:var(--display);font-size:1.25rem;font-weight:500;line-height:1.35;margin:0 0 6px;text-wrap:balance}
+.q strong{font-weight:600}
+.help{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+.info p{margin:0 0 12px}.info ul{margin:0 0 12px;padding-left:20px}.info li{margin-bottom:6px}
+.info h3{font-family:var(--display);font-size:1rem;margin:16px 0 6px}
+.info .lead{font-weight:600}
+.code{font-family:ui-monospace,Menlo,monospace;background:var(--soft);padding:1px 6px;border-radius:4px;letter-spacing:.06em}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;background:var(--bg)}
+.opt input{margin-top:4px;accent-color:var(--accent);flex-shrink:0}
+.opt.on{border-color:var(--accent);background:var(--soft)}
+.opt input[type=text]{flex:1;margin:0;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit;background:var(--card);color:var(--fg);min-width:120px}
+.row{margin-bottom:16px}
+.row .lbl{font-weight:500;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);border-radius:6px;min-width:40px;padding:8px 8px;text-align:center;cursor:pointer;background:var(--bg);font-variant-numeric:tabular-nums;font-size:.95rem;color:var(--fg)}
+.chip.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.ends{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-top:4px;gap:10px}
+textarea,input[type=number],input[type=email],input[type=text].wide,select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+textarea{min-height:110px;resize:vertical}
+.field{margin-bottom:12px}.field label{display:block;font-weight:500;margin-bottom:4px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);padding:10px 20px;border-radius:8px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:focus-visible,.chip:focus-visible,.opt:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.skip{font-size:.85rem;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline;font:inherit}
+.err{color:var(--warn);font-size:.85rem;margin-top:10px;min-height:1.2em}
+.term{border-left:4px solid var(--warn);padding-left:14px}
+.sum{font-size:.85rem;border-collapse:collapse;width:100%}
+.sum td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.sum td:first-child{font-family:ui-monospace,Menlo,monospace;color:var(--accent);white-space:nowrap}
+.tbl{overflow-x:auto;max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.ok{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;font-weight:500;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--muted)}
+.ok .ic{flex:none;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff;background:var(--muted)}
+.ok.good{color:#1b7f3b;border-color:#1b7f3b;background:#eaf6ee}.ok.good .ic{background:#1b7f3b}
+.ok.bad{color:#c62828;border-color:#c62828;background:#fdecec;font-weight:600}.ok.bad .ic{background:#c62828}
+.ok.wait .ic{animation:spin 1s linear infinite;background:transparent;border:3px solid var(--line);border-top-color:var(--accent)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ok a{color:inherit}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ok.good{color:#7fdc9a;background:#15301f}:root:not([data-theme="light"]) .ok.bad{color:#ff8a8a;background:#3a1c1c}}
+:root[data-theme="dark"] .ok.good{color:#7fdc9a;background:#15301f}:root[data-theme="dark"] .ok.bad{color:#ff8a8a;background:#3a1c1c}
+footer{font-size:.75rem;color:var(--muted);text-align:center;margin-top:20px}
+.later{text-align:center;margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+<script src="/nav.js" defer></script>
+<script src="/spec.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1><a href="/" style="color:inherit;text-decoration:none" id="h1t"></a></h1>
+<div class="tools"><label><input type="checkbox" id="dbg"> Show variable names &amp; notes</label></div>
+</header>
+<div class="bar"><i id="prog"></i></div>
+<div id="sync" aria-live="polite"></div>
+<details class="def" id="def" hidden><summary id="defsum"></summary><div class="body" id="defbody"></div></details>
+<div class="card" id="card"></div>
+<footer>Team test build · October 27 · every answer is saved to the team database as you go</footer>
+</div>
+
+<script>
+(function(){
+// ---------------------------------------------------------------------------
+// The survey engine. All respondent-facing text comes from window.TJ_SPEC
+// (built from spec/survey-2026-10-26.json). Nothing in this file writes
+// question or option wording of its own; it only chooses which spec string to
+// show, fills {GROUP} and {CODE}, and records answers.
+// ---------------------------------------------------------------------------
+const SPEC=window.TJ_SPEC, M=SPEC.meta;
+const YEAR=new Date().getFullYear();
+const API=location.protocol==='file:'?'https://trustjourney.artandtech.dev':'';
+const S={}; let hist=[]; let cur=0;
+const uuid=()=>(crypto.randomUUID?crypto.randomUUID():'s-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
+const mkcode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<8;i++)s+=a[Math.floor(Math.random()*a.length)];return s};
+const KEY='tj_survey_progress_v2', KEEP_DAYS=30;
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({S,hist,cur,t:Date.now()}))}catch(e){}syncToDb()}
+function wipe(){try{localStorage.removeItem(KEY)}catch(e){}}
+function loadSaved(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(!j||!j.cur||Date.now()-j.t>KEEP_DAYS*864e5){if(j)wipe();return null}return j}catch(e){return null}}
+const V=()=>S._path==='victim';
+const TERM=M.term, PNS=M.pns;
+const has=(id,...codes)=>{const a=S[id];return Array.isArray(a)&&codes.some(c=>a.includes(c))};
+const f=x=>typeof x==='function'?x():x;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Resolve a spec string for the current state: path variants {v,h}, count variants {one,more}
+function T(x){if(x==null)return '';if(typeof x==='string')return x.replace(/\{CODE\}/g,S._code||'');
+if('v' in x)return T(V()?x.v:x.h);if('one' in x)return T(S.scam_start_victim==='2'?x.more:x.one);return String(x)}
+// Emphasis the document carries in bold. textContent is unchanged.
+const BOLD=['biggest impact','most affected','your own judgment','NOT helpful','I Agree / Next'];
+const mark=s=>{let h=esc(s);BOLD.forEach(b=>{h=h.split(esc(b)).join('<strong>'+esc(b)+'</strong>')});return h.replace(/\n/g,'<br>')};
+const STATES='Alabama,Alaska,Arizona,Arkansas,California,Colorado,Connecticut,Delaware,District of Columbia,Florida,Georgia,Hawaii,Idaho,Illinois,Indiana,Iowa,Kansas,Kentucky,Louisiana,Maine,Maryland,Massachusetts,Michigan,Minnesota,Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Jersey,New Mexico,New York,North Carolina,North Dakota,Ohio,Oklahoma,Oregon,Pennsylvania,Rhode Island,South Carolina,South Dakota,Tennessee,Texas,Utah,Vermont,Virginia,Washington,West Virginia,Wisconsin,Wyoming'.split(',');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+document.getElementById('h1t').textContent=SPEC.consent.title;
+const D=SPEC.scam_definition;
+const scamDefHtml=(withHead)=>`${withHead?`<p class="lead">${esc(D.h1)}</p>`:''}<p>${esc(D.p1)}</p><p class="lead">${esc(D.h2)}</p><p>${esc(D.p2)}</p><ul>${D.ul.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+document.getElementById('defbody').innerHTML=scamDefHtml(true);document.getElementById('defsum').textContent=D.h2;
+
+// ---- groups for the repeated trust grid and the helpfulness grid ----
+const GS=SPEC.screens.find(s=>s.id==='ecotrust_group_grid');
+const HG=SPEC.screens.find(s=>s.id==='ecohelp_grid');
+const groupOrder=()=>{if(!S._eco_order)S._eco_order=shuffle(GS.groups.map(g=>g[0]));return S._eco_order};
+const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
+const helpRowsSelected=()=>HG.rows.filter(r=>has('scam_involved',r[1]));
+const helpName=k=>{const r=HG.rows.find(x=>x[0]===k);return r?T(r[2]):''};
+// Order groups by helpfulness rating; ties broken at random once per session
+function helpOrder(){const rows=helpRowsSelected().filter(r=>S['ecohelp_'+r[0]]!=null);
+if(!S._help_tiebreak)S._help_tiebreak=shuffle(HG.rows.map(r=>r[0]));
+const tb=S._help_tiebreak;
+return rows.map(r=>r[0]).sort((a,b)=>(+S['ecohelp_'+b])-(+S['ecohelp_'+a])||tb.indexOf(a)-tb.indexOf(b))}
+const helpfulSet=()=>helpOrder().filter(k=>+S['ecohelp_'+k]>=4);
+const unhelpfulSet=()=>helpOrder().filter(k=>+S['ecohelp_'+k]<=2).reverse();
+const traitTarget={eco_responsetrait_first:()=>helpfulSet()[0],eco_responsetrait_second:()=>helpfulSet()[1],eco_responsetrait_last:()=>unhelpfulSet()[0],eco_responsetrait_secondtolast:()=>unhelpfulSet()[1]};
+
+// ---- the screen list: consent first, then the spec screens, with the group grid expanded ----
+const showRule={
+scam_start_victim:()=>has('scam_eligible','1'),
+_victim_focus:()=>S.scam_start_victim==='2',
+scam_discover_victim:()=>S.scam_start_victim==='1'||S.scam_start_victim==='2',
+scam_age_victim:()=>has('scam_eligible','1'),
+scam_time_helper:()=>has('scam_eligible','2'),
+_helper_focus:()=>S.scam_time_helper==='2',
+scam_ageofvictim_helper:()=>S.scam_time_helper==='1'||S.scam_time_helper==='2',
+scam_helper_relationship:()=>(S.scam_time_helper==='1'||S.scam_time_helper==='2')&&S.scam_ageofvictim_helper==='2',
+scam_involved:()=>has('scam_aware','1','2','3','4','5','6','7'),
+ecohelp_grid:()=>has('scam_involved','2','3','4','5','6','7'),
+eco_responsetrait_first:()=>!!traitTarget.eco_responsetrait_first(),
+eco_responsetrait_second:()=>!!traitTarget.eco_responsetrait_second(),
+eco_responsetrait_last:()=>!!traitTarget.eco_responsetrait_last(),
+eco_responsetrait_secondtolast:()=>!!traitTarget.eco_responsetrait_secondtolast(),
+employ:()=>V(),marstat:()=>V(),
+qual_contact:()=>S.qual_willing==='1',
+qual_dyad:()=>S.qual_willing==='1'&&(!V()||has('scam_involved','2','3'))};
+const termRule={
+age:v=>{if(v==='pns')return TERM;const y=parseInt(v,10);if(!y||y<1900||y>YEAR)return TERM;return (YEAR-y)<18?TERM:null},
+state:v=>(v==='nonus'||v==='pns')?TERM:null,
+scam_eligible:v=>(v.includes('3')||v.includes('4'))?TERM:null};
+function route(){
+const ev=(S.scam_start_victim==='1'||S.scam_start_victim==='2')&&S.scam_discover_victim==='1'&&S.scam_age_victim==='2';
+const eh=(S.scam_time_helper==='1'||S.scam_time_helper==='2')&&S.scam_ageofvictim_helper==='2'&&!!S.scam_helper_relationship&&S.scam_helper_relationship!=='5';
+S._eligible_victim=!!ev;S._eligible_helper=!!eh;S._path=ev?'victim':(eh?'helper':null);
+if(S._path)groupOrder();
+return S._path?null:TERM}
+
+function buildScreens(){
+const out=[];
+const c=SPEC.consent;
+out.push({id:'consent',sec:'Informed Consent',type:'consent',spec:c,required:true,term:v=>v==='2'?'Thank you for your time. You have chosen not to participate.':null});
+for(const s of SPEC.screens){
+if(s.type==='grid-repeat'){groupOrder().forEach(k=>{const g=s.groups.find(x=>x[0]===k);if(!g)return;
+out.push({id:'ecotrust_'+k+'_grid',sec:s.sec,type:'grid',scam:true,spec:s,group:g,
+show:()=>g[2]!=='helper'||!V(),
+note:()=>'#Repeat [ecotrust_*_grid] for each group. Randomize order of presentation. Order this session: '+(S._eco_order||[]).join(' > ')+'\n#[INSERT GROUP] = '+T(g[1]),
+q:()=>s.q.replace('{GROUP}',lc(T(g[1]))),
+rows:()=>s.rows.map(r=>['ecotrust_'+k+'_'+r[0],r[1]])})});continue}
+const sc=Object.assign({},s,{spec:s});
+sc.show=showRule[s.id]||(()=>true);
+if(termRule[s.id]){sc.term=termRule[s.id];sc.required=true}
+if(s.id==='_route'){sc.compute=route}
+if(s.type==='multi'&&s.optsRef)sc.opts=SPEC.lists[s.optsRef];
+if(traitTarget[s.id])sc.q=()=>s.q.replace('{GROUP}',lc(helpName(traitTarget[s.id]())));else if(s.q)sc.q=()=>T(s.q);
+if(s.id==='ecohelp_grid')sc.rows=()=>helpRowsSelected().map(r=>['ecohelp_'+r[0],T(r[2])]);
+if(s.type==='grid'&&!sc.rows)sc.rows=()=>s.rows;
+if(s.id==='state')sc.opts=STATES.map(x=>[x,x]).concat([['nonus','I do not live in the United States'],['pns',PNS]]);
+out.push(sc)}
+return out}
+let SC=buildScreens();
+
+// option list for the current path: drop path-restricted options, resolve variants
+function optsFor(sc){const o=f(sc.opts)||[];return o.filter(x=>!x[3]||x[3]==='term'||(x[3]==='helper'&&!V())).filter(x=>sc.id!=='scam_involved'||x[0]==='8'||has('scam_aware',x[0])).map(x=>[x[0],T(x[1]),x[2]||''])}
+
+const card=document.getElementById('card'),prog=document.getElementById('prog'),def=document.getElementById('def');
+let draft=null;
+const chipsScale=(val)=>{const [lo,hi]=M.scale_likely;let s=`<div class="chips">`;for(let i=0;i<=10;i++)s+=`<button type="button" class="chip ${val===String(i)?'on':''}" data-v="${i}">${i}</button>`;return s+`</div><div class="ends"><span>${esc(lo)}</span><span>${esc(hi)}</span></div>`};
+const chipsHelp=(val)=>`<div class="chips">`+M.helpful_cols.map(c=>`<button type="button" class="chip ${val===c[0]?'on':''}" data-v="${esc(c[0])}" style="min-width:auto;padding:7px 12px">${esc(c[1])}</button>`).join('')+`</div>`;
+const optHtml=(sc,o,type,checked)=>`<label class="opt ${checked?'on':''}" data-x="${o[2]==='x'?1:0}"><input type="${type}" name="r" value="${esc(o[0])}" ${checked?'checked':''}><span>${esc(o[1])}</span>${o[2]==='text'?`<input type="text" id="t_${esc(o[0])}" placeholder="Please specify" value="${esc(S[sc.id+'_t']||'')}">`:''}</label>`;
+
+function render(){
+SC=buildScreens();const sc=SC[cur];
+prog.style.width=Math.round(cur/(SC.length-1)*100)+'%';
+def.hidden=!sc.scam;
+const t=sc.type;
+let h=`<div class="section">${esc(sc.sec||'')}<span class="var">[${esc(sc.id)}]</span></div>`;
+const note=f(sc.note)||sc.ask;if(note)h+=`<div class="note">${esc(note)}</div>`;
+draft=S[sc.id]!==undefined?JSON.parse(JSON.stringify(S[sc.id])):null;
+if(t==='consent'){const c=sc.spec;h+=`<h2 class="q">${esc(c.title)}</h2><div class="info">`;
+c.blocks.forEach(b=>{if(b.h)h+=`<h3>${esc(b.h)}</h3>`;else if(b.p)h+=`<p>${mark(T(b.p)).replace(esc(S._code),'<span class="code">'+esc(S._code)+'</span>')}</p>`;else if(b.ul)h+=`<ul>${b.ul.map(x=>`<li>${mark(T(x)).replace(esc(S._code),'<span class="code">'+esc(S._code)+'</span>')}</li>`).join('')}</ul>`});
+h+=`</div><div class="opts">`+c.opts.map(o=>optHtml(sc,o,'radio',draft===o[0])).join('')+`</div>`}
+else if(t==='info'){h+=`<div class="info"><p>${mark(T(sc.text))}</p></div>`}
+else if(t==='scamdef'){h+=`<h2 class="q">${esc(D.h1)}</h2><div class="info">${scamDefHtml(false)}</div>`}
+else if(t==='route'){const both=has('scam_eligible','1')&&has('scam_eligible','2')&&V();const multi=V()?S.scam_start_victim==='2':S.scam_time_helper==='2';
+h+=`<div class="info">${both?`<p>${esc(sc.spec.both_text)}</p>`:''}<p>${mark(T(sc.spec.focus_text))}</p></div>`}
+else if(t==='end'){S._completed=S._completed||new Date().toISOString();S._build=M.build;
+h+=`<div class="info">${sc.spec.text.map(x=>`<p>${mark(T(x)).replace(esc(S._code),'<span class="code">'+esc(S._code)+'</span>')}</p>`).join('')}</div>
+<p class="help">Path: <strong>${esc(S._path||'')}</strong>. Screens shown: ${hist.length+1}.</p>
+<label class="help" style="display:block">Your name or initials (team testing only)<br><input type="text" class="wide" id="tester" placeholder="e.g. Ezra, victim run #1" value="${esc(S._tester||'')}"></label>
+<div class="ok" id="okmsg"></div>
+<div class="actions"><button class="btn ghost" id="dl">Download JSON</button><button class="btn ghost" id="cp">Copy</button><button class="btn ghost" id="mail">Email to Ezra</button></div>
+<div class="tbl"><table class="sum">`+Object.keys(S).filter(k=>!k.startsWith('_')).map(k=>`<tr><td>${esc(k)}</td><td>${esc(JSON.stringify(S[k]))}</td></tr>`).join('')+`</table></div>`}
+else{
+if(sc.spec.intro)h+=`<div class="info">${[].concat(sc.spec.intro).map(x=>`<p>${esc(T(x))}</p>`).join('')}</div>`;
+h+=`<h2 class="q">${mark(f(sc.q))}</h2>`;
+if(sc.spec.help)h+=`<p class="help">${esc(T(sc.spec.help))}</p>`;
+if(t==='single'){h+=`<div class="opts">`+optsFor(sc).map(o=>optHtml(sc,o,'radio',draft===o[0])).join('')+`</div>`}
+if(t==='multi'){draft=draft||[];h+=`<div class="opts">`+optsFor(sc).map(o=>optHtml(sc,o,'checkbox',draft.includes(o[0]))).join('')+`</div>`}
+if(t==='grid'){h+=f(sc.rows).map(r=>`<div class="row" data-row="${esc(r[0])}"><div class="lbl">${esc(r[1])}<span class="var">[${esc(r[0])}]</span></div>${chipsScale(S[r[0]])}</div>`).join('')}
+if(t==='grid-help'){h+=f(sc.rows).map(r=>`<div class="row" data-row="${esc(r[0])}"><div class="lbl">${esc(r[1])}<span class="var">[${esc(r[0])}]</span></div>${chipsHelp(S[r[0]])}</div>`).join('')}
+if(t==='open'){h+=`<textarea id="ta" placeholder="Type your answer">${esc(draft&&draft.text||'')}</textarea><label class="opt" style="margin-top:8px"><input type="checkbox" id="ns" ${draft&&draft.ns?'checked':''}><span>${esc(M.pna)}</span></label>`}
+if(t==='year')h+=`<input type="number" id="num" inputmode="numeric" min="1900" max="${YEAR}" placeholder="e.g. 1961" value="${esc(draft&&draft!=='pns'?draft:'')}"><label class="opt" style="margin-top:8px"><input type="checkbox" id="pns" ${draft==='pns'?'checked':''}><span>${esc(PNS)}</span></label>`;
+if(t==='select')h+=`<select id="sel"><option value="">Select…</option>`+sc.opts.map(o=>`<option value="${esc(o[0])}" ${draft===o[0]?'selected':''}>${esc(o[1])}</option>`).join('')+`</select>`;
+if(t==='contact')h+=sc.spec.fields.map(fl=>`<div class="field"><label for="f_${fl[0]}">${esc(fl[1])}</label><input type="${fl[0].includes('email')?'email':'text'}" class="wide" id="f_${fl[0]}" value="${esc(S[fl[0]]||'')}"></div>`).join('');
+}
+h+=`<div class="err" id="err"></div><div class="nav">`;
+h+=t==='end'?`<button class="btn ghost" id="restart">Start over</button>`:(hist.length?`<button class="btn ghost" id="back">Back</button>`:`<span></span>`);
+if(t!=='end'){h+=`<span style="display:flex;gap:14px;align-items:center">`;
+if(!sc.required&&!['info','route','scamdef','consent'].includes(t))h+=`<button class="skip" id="skip">Skip question</button>`;
+h+=`<button class="btn" id="next">${t==='consent'?'Continue':'Next'}</button></span>`}
+h+=`</div>`;
+if(t!=='end'&&cur>0)h+=`<div class="later"><button class="skip" id="later">Save and continue later</button></div>`;
+card.innerHTML=h;window.scrollTo({top:0});
+card.querySelectorAll('.opt input[type=radio],.opt input[type=checkbox]').forEach(i=>i.addEventListener('change',onOpt));
+card.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',onChip));
+const b=document.getElementById('back');if(b)b.onclick=()=>{cur=hist.pop();persist();render()};
+const n=document.getElementById('next');if(n)n.onclick=()=>advance(false);
+const sk=document.getElementById('skip');if(sk)sk.onclick=()=>{clearAnswer(sc);advance(true)};
+const rs=document.getElementById('restart');if(rs)rs.onclick=restart;
+const lt=document.getElementById('later');if(lt)lt.onclick=pauseScreen;
+if(t==='end'){wipe();const tester=document.getElementById('tester');
+tester.oninput=()=>S._tester=tester.value;
+tester.onblur=()=>{if(S._tester!==S._savedTester)syncToDb()};
+syncToDb();
+document.getElementById('dl').onclick=()=>{const blob=new Blob([exportJSON()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`survey_${(S._tester||'tester').replace(/[^a-z0-9]+/gi,'_')}_${S._path}_${Date.now()}.json`;a.click();msg('Downloaded.','good')};
+document.getElementById('cp').onclick=()=>{navigator.clipboard.writeText(exportJSON()).then(()=>msg('Copied.','good'),()=>msg('Copy failed; use Download.','bad'))};
+document.getElementById('mail').onclick=()=>{location.href='mailto:ezra@artandtech.com?subject='+encodeURIComponent('Survey test run: '+(S._tester||'tester')+' ('+S._path+')')+'&body='+encodeURIComponent(exportJSON())}}
+}
+function msg(t,state){const m=document.getElementById('okmsg');if(!m)return;m.className='ok '+(state||'');
+const ic=state==='good'?'✓':state==='bad'?'✕':'';m.innerHTML=`<span class="ic" aria-hidden="true">${ic}</span><span>${t}</span>`}
+// ---- live sync ----
+let syncing=false,syncAgain=false,lastErr='';
+function setSync(state,text,retry){const el=document.getElementById('sync');if(!el)return;el.className=state;
+const ic=state==='good'?'✓':state==='bad'?'✕':'';
+el.innerHTML=state?`<span class="ic" aria-hidden="true">${ic}</span><span>${text}</span>${retry?'<button type="button" id="syncretry">Retry</button>':''}`:'';
+const b=document.getElementById('syncretry');if(b)b.onclick=()=>syncToDb()}
+async function syncToDb(){
+if(!S._session)S._session=uuid();
+if(syncing){syncAgain=true;return}
+syncing=true;const answered=Object.keys(S).filter(k=>!k.startsWith('_')).length;
+setSync('wait',S._completed?'Saving your completed survey…':'Saving…');
+try{const r=await fetch(API+'/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:exportJSON()});
+let j=null;try{j=await r.json()}catch(e){}
+if(r.ok&&j&&j.id){S._saved=j.id;S._savedTester=S._tester||'';lastErr='';
+const when=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'});
+setSync('good',S._completed?`Completed survey saved to the team database as record #${j.id}.`:`Saved to the team database (record #${j.id}, ${answered} answer${answered===1?'':'s'}, ${when}).`);
+if(S._completed)msg(`Saved to the team database as record #${j.id}. <a href="/analysis" target="_blank" rel="noopener">See it in Analysis</a>.`,'good')}
+else{lastErr=(j&&j.error)||('HTTP '+r.status);setSync('bad','Not saved to the database: '+esc(lastErr)+'. Your answers are kept in this browser.',true);
+if(S._completed)msg('Not saved. '+esc(lastErr)+'. Please retry, or use Download or Copy.','bad')}}
+catch(e){lastErr=e.message||'network error';setSync('bad','Not saved: could not reach the database ('+esc(lastErr)+'). Your answers are kept in this browser.',true);
+if(S._completed)msg('Not saved. Could not reach the database. Please retry, or use Download or Copy.','bad')}
+syncing=false;if(syncAgain){syncAgain=false;syncToDb()}}
+function exportJSON(){return JSON.stringify(S,null,2)}
+function clearAnswer(sc){delete S[sc.id];delete S[sc.id+'_t'];if(sc.type==='grid'||sc.type==='grid-help')f(sc.rows).forEach(r=>delete S[r[0]]);if(sc.type==='contact')sc.spec.fields.forEach(fl=>delete S[fl[0]])}
+function fresh(){for(const k in S)delete S[k];hist=[];cur=0;S._session=uuid();S._code=mkcode();S._build=M.build}
+function restart(){fresh();wipe();setSync('','');render()}
+function pauseScreen(){persist();def.hidden=true;
+card.innerHTML=`<div class="section">Progress saved</div><h2 class="q">Your answers so far are saved.</h2>
+<div class="info"><p>To pick up where you left off, open the same survey link again <strong>on this device, in this browser</strong>. You will be offered to continue from this point.</p>
+<p>Your progress is kept here for ${KEEP_DAYS} days, and your answers so far are already in the team database as an in-progress survey. Only completed surveys count in the analysis.</p></div>
+<div class="nav"><span></span><button class="btn" id="resume">Continue now</button></div>`;
+document.getElementById('resume').onclick=render}
+function welcomeBack(saved){def.hidden=true;
+const when=new Date(saved.t).toLocaleDateString(undefined,{month:'long',day:'numeric'});
+card.innerHTML=`<div class="section">Welcome back</div><h2 class="q">You started this survey on ${esc(when)}.</h2>
+<div class="info"><p>You can continue from where you left off, or start again from the beginning.</p></div>
+<div class="nav"><button class="btn ghost" id="fresh">Start over</button><button class="btn" id="resume">Continue where I left off</button></div>`;
+document.getElementById('resume').onclick=()=>{Object.assign(S,saved.S);if(!S._session)S._session=uuid();if(!S._code)S._code=mkcode();hist=saved.hist||[];cur=saved.cur||0;SC=buildScreens();if(cur>=SC.length)cur=0;render()};
+document.getElementById('fresh').onclick=restart}
+function onChip(e){const row=e.currentTarget.closest('.row');row.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));e.currentTarget.classList.add('on')}
+function onOpt(e){const i=e.target,lab=i.closest('.opt'),all=card.querySelectorAll('.opts .opt');
+if(i.type==='radio'){all.forEach(l=>l.classList.remove('on'));lab.classList.add('on');return}
+if(i.checked&&lab.dataset.x==='1'){all.forEach(l=>{if(l!==lab){l.classList.remove('on');l.querySelector('input').checked=false}})}
+else if(i.checked){all.forEach(l=>{if(l.dataset.x==='1'){l.classList.remove('on');l.querySelector('input').checked=false}})}
+lab.classList.toggle('on',i.checked)}
+
+function collect(sc){const t=sc.type;
+const txt=()=>{const ti=card.querySelector('.opt input[type=text]');if(ti)S[sc.id+'_t']=ti.value.trim();};
+if(t==='single'||t==='consent'){const r=card.querySelector('input[type=radio]:checked');if(!r)return 'Please select an answer.';S[sc.id]=r.value;txt();return null}
+if(t==='multi'){const v=[...card.querySelectorAll('.opts input[type=checkbox]:checked')].map(i=>i.value);if(!v.length)return 'Please select at least one answer.';S[sc.id]=v;txt();return null}
+if(t==='grid'||t==='grid-help'){const rows=[...card.querySelectorAll('.row')];const o={};for(const r of rows){const c=r.querySelector('.chip.on');if(!c)return 'Please answer each row.';o[r.dataset.row]=c.dataset.v}
+Object.assign(S,o);S[sc.id]=o;return null}
+if(t==='open'){const v=document.getElementById('ta').value.trim(),ns=document.getElementById('ns').checked;if(!v&&!ns)return 'Please type an answer or tick the box.';S[sc.id]=ns?{ns:true}:{text:v};return null}
+if(t==='year'){const pns=document.getElementById('pns').checked;const v=document.getElementById('num').value.trim();if(pns){S[sc.id]='pns';return null}if(!v)return 'Please enter a year or tick the box.';S[sc.id]=v;return null}
+if(t==='select'){const v=document.getElementById('sel').value;if(!v)return 'Please choose from the list.';S[sc.id]=v;return null}
+if(t==='contact'){let any=false;sc.spec.fields.forEach(fl=>{const v=document.getElementById('f_'+fl[0]).value.trim();if(v){S[fl[0]]=v;any=true}else delete S[fl[0]]});if(!any)return 'Please enter your details, or skip the question.';S[sc.id]=true;return null}
+return null}
+
+function advance(skipped){const sc=SC[cur],err=document.getElementById('err');
+const needsCollect=!skipped&&!['info','route','scamdef'].includes(sc.type);
+if(needsCollect){const e=collect(sc);if(e){err.textContent=e;return}}
+if(skipped&&sc.required)return terminate(TERM);
+if(sc.term&&!skipped){const m=sc.term(S[sc.id]);if(m)return terminate(m)}
+hist.push(cur);
+SC=buildScreens();
+let i=cur+1;
+while(i<SC.length){const n=SC[i];
+if(n.type==='route'){const m=n.compute();if(m)return terminate(m);SC=buildScreens();cur=i;persist();return render()}
+if(!n.show||n.show())break;i++}
+cur=i;persist();render()}
+function terminate(m){S._terminated=new Date().toISOString();syncToDb();def.hidden=true;card.innerHTML=`<div class="term"><div class="section">End of survey</div><h2 class="q">${esc(m)}</h2></div><div class="nav"><button class="btn ghost" id="back">Back</button><button class="btn" id="restart">Start over</button></div>`;
+document.getElementById('back').onclick=()=>{delete S._terminated;render()};
+document.getElementById('restart').onclick=restart}
+document.getElementById('dbg').addEventListener('change',e=>document.body.classList.toggle('debug',e.target.checked));
+const saved=loadSaved();
+if(saved)welcomeBack(saved);else{fresh();render()}
+})();
+</script>
+</body>
+</html>
