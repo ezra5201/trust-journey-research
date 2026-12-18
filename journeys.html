@@ -1,160 +1,110 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Journeys</title>
+<title>Trust Journey survey: journeys</title>
+<meta name="claude:search" content="Trust journeys from the Trust Journey survey. Line charts of how much each respondent trusted their own judgment and each group they informed, before a scam, right after it, and for a future scam, with every person's line and the average. Pick victims or helpers and click a line to follow one person. Research readout, small multiples.">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/site.css">
 <style>
-.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:0 0 16px;font-size:.88rem}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.seg button{font:inherit;font-size:.85rem;padding:6px 12px;border:0;background:var(--card);color:var(--fg);cursor:pointer}
-.seg button.on{background:var(--accent);color:var(--accent-fg)}
-.seg button:disabled{opacity:.45;cursor:default}
-.jour{background:var(--viz-surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px;color:var(--ink)}
-.jour h2{font-family:var(--display);font-size:1.35rem;font-weight:600;margin:0 0 2px;color:var(--ink)}
-.jour .sub{color:var(--ink-2);font-size:.9rem;margin:0 0 10px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
-.chips button{font:inherit;font-size:.8rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--viz-surface);color:var(--ink-2);cursor:pointer}
-.chips button.on{border-color:var(--s1);background:var(--s1);color:#fff}
-.chips button.real{border-style:dashed}
-.chips .all{color:var(--accent);border-color:transparent;background:transparent}
-.ins{font-size:.88rem;margin:12px 0 0;padding-left:18px}
-.ins li{margin:3px 0}
-.ins b{font-weight:600}
-.note{font-size:.8rem;color:var(--ink-muted);margin-top:8px}
-.map{overflow-x:auto;margin-top:8px}
-.stages{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:8px;min-width:880px}
-.stage h4{font-family:var(--display);font-weight:600;font-size:.95rem;margin:0 0 4px}
-.stage .when{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.lane{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:.88rem;min-height:64px}
-.lane .k{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-.lane.gap{background:var(--warn-bg);border-color:transparent;color:var(--warn)}
-.lane ul{margin:0;padding-left:16px}
-.lanes-key{display:flex;gap:16px;font-size:.78rem;color:var(--muted);margin:10px 0 0}
-.lanes-key i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--warn-bg);border:1px solid var(--warn);vertical-align:middle;margin-right:6px}
-.detail{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
-.detail h3{font-family:var(--display);margin:0 0 6px}
+:root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--border:rgba(11,11,11,.10);
+--self:#257de0;--pers:#f47230;--inst:#00b894;--neg2:#dc3c3d;--neg1:#f0a3a3;--mid:#d5d5d5;--pos1:#84b9f3;--pos2:#1b64be;--accent:#1757ac;--warnbg:#fff6df;--warnbd:#e0b23a}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.10);
+--self:#338ced;--pers:#e76624;--inst:#00a888;--neg2:#eb6263;--neg1:#8a3b3c;--mid:#4a4a4a;--pos1:#1757ac;--pos2:#6aabf1;--accent:#84b9f3;--warnbg:#2b2413;--warnbd:#8a6d1c}}
+:root[data-theme="dark"]{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.10);
+--self:#338ced;--pers:#e76624;--inst:#00a888;--neg2:#eb6263;--neg1:#8a3b3c;--mid:#4a4a4a;--pos1:#1757ac;--pos2:#6aabf1;--accent:#84b9f3;--warnbg:#2b2413;--warnbd:#8a6d1c}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}h2{font-size:22px;margin:0 0 4px;line-height:1.25}h3{font-size:16px;margin:22px 0 6px}
+p{margin:8px 0}.sub{color:var(--ink2);font-size:14px}.lede{font-size:17px;max-width:760px}
+nav{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--border);margin:14px -20px 8px;padding:8px 20px;display:flex;gap:14px;overflow-x:auto;font-size:14px;white-space:nowrap}
+nav a{color:var(--ink2);text-decoration:none}nav a:hover{color:var(--ink)}
+section{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:22px 24px;margin:18px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}.tile b{display:block;font-size:26px;line-height:1.1}.tile span{font-size:13px;color:var(--ink2)}
+.find{display:grid;gap:10px;margin:10px 0;padding:0;list-style:none;counter-reset:f}.find li{counter-increment:f;padding-left:34px;position:relative}
+.find li::before{content:counter(f);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:13px;font-weight:600;display:grid;place-items:center}
+.fig{margin:14px 0 6px}.fig svg{display:block;width:100%;height:auto;overflow:visible}.figt{font-weight:600;font-size:15px;margin:0}.figs{color:var(--ink2);font-size:13px;margin:0 0 6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin:6px 0}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg text{font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink2)}svg .lab{fill:var(--ink)}svg .val{fill:var(--ink);font-weight:600}
+details{margin:6px 0 2px;font-size:13px}summary{cursor:pointer;color:var(--ink2)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}th,td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--grid);vertical-align:top}th{color:var(--ink2);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:var(--warnbg);border-left:3px solid var(--warnbd);padding:10px 14px;border-radius:6px;font-size:14px;margin:12px 0}
+.hyp{border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:12px 0}.hyp h3{margin:0 0 4px;font-size:17px}.hyp .k{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);margin-top:10px}
+.q{border-left:3px solid var(--axis);padding:2px 0 2px 12px;margin:8px 0;color:var(--ink);font-style:italic}.q small{font-style:normal;color:var(--ink2)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;border:1px solid var(--border);color:var(--ink2);white-space:nowrap}
+.tag.keep{background:var(--inst);color:#fff;border-color:transparent}.tag.merge{background:var(--self);color:#fff;border-color:transparent}.tag.cut{background:var(--mid);color:var(--ink)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12px;padding:6px 9px;border-radius:6px;max-width:260px;display:none;z-index:20;line-height:1.35}
+.mark{cursor:default}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 28px}code{font-size:12.5px}
 </style>
-<script src="/nav.js" defer></script>
-<script src="/spec.js"></script>
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}.seg button{font:inherit;font-size:14px;padding:6px 14px;border:0;background:var(--surface);color:var(--ink2);cursor:pointer}.seg button.on{background:var(--accent);color:var(--surface)}
+.ctl label{font-size:14px;color:var(--ink2);display:flex;gap:6px;align-items:center;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.panel{border:1px solid var(--border);border-radius:10px;padding:12px 12px 6px;background:var(--surface)}.panel h3{margin:0;font-size:15px}.panel p{margin:0;font-size:12.5px;color:var(--ink2)}
+.ind{fill:none;stroke-width:1.5;stroke-linejoin:round}.hit{fill:none;stroke:transparent;stroke-width:9;cursor:pointer}.dim .ind{opacity:.05!important}.ind.sel{opacity:1!important;stroke-width:3}
+.pick{border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:14px 0;background:var(--surface)}.pick button{font:inherit;font-size:13px;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:6px;padding:3px 10px;cursor:pointer;margin-left:8px}
+</style>
 </head>
 <body>
 <div class="wrap">
-<div class="top"><h1>Journeys</h1><nav><a href="/">Home</a><a href="/survey">Survey</a><a href="/analysis">Analysis</a><a href="/journeys" class="on">Journeys</a></nav></div>
-<div id="app"><p class="muted">Loading…</p></div>
+<h1>Trust journeys</h1>
+<p class="sub" id="stamp"></p>
+<p class="lede">Each line is one person: how much they trusted their own judgment, and each group they told about the scam, before it, right after it, and if something similar happened again. The thick line is the average.</p>
+<div class="ctl"><span class="seg" id="seg"></span><label><input type="checkbox" id="showind" checked> Show each person's line</label><span class="sub">Hover a line to see its values. Click it to follow that person across all charts.</span></div>
+<div id="pick"></div>
+<section><h2 id="avg_t"></h2><p class="sub">Average rating at each moment, among people who gave all three ratings for that party. 1 is no trust at all, 10 is total trust.</p><div class="legend" id="leg"></div><div class="fig" id="c_avg"></div><details><summary>Show the numbers</summary><div class="tw" id="t_avg"></div></details></section>
+<section><h2>Every person's journey, by who is trusted</h2><p class="sub" id="grid_sub"></p><div class="grid" id="grid"></div></section>
+<section><h2>How to read this page</h2><ul>
+<li>Ratings come from one survey sitting. "Before" and "right after" are remembered; "future" is an expectation, not trust today.</li>
+<li>A group was rated only by people who told that group about the scam, so each chart has a different number of people. Trust in one's own judgment was rated by everyone.</li>
+<li>Many people gave the same whole-number ratings, so lines sit on top of each other. Darker means more people.</li>
+<li>People are numbered at random for this page. Response IDs and written answers are not shown here.</li>
+<li>Only completed surveys the team kept for analysis are included. This is a self-selected group, not a sample of all scam victims. Statistics and tests are on the <a href="/analysis">Analysis</a> page.</li></ul></section>
 </div>
-<script src="/shared.js"></script>
+<div id="tip"></div>
 <script>
-(function(){
-const {SPEC,L,measures,stages,stageLabel,stageText,keys,helpRows,esc,lab,labs,num,mean,fmt1,count,openText,load,loadSim}=TJ;
-const T=(R,k)=>num(R[k]);
-const measuresFor=path=>measures.filter(m=>!m[2]||path==='helper');
-// overall trust for one respondent at each of the three stages = mean of the measures asked on that path
-const overall=(R,path)=>stages.map((st,i)=>mean(measuresFor(path).map(m=>T(R,keys(m[0])[i]))));
-const STAGE_X=['Before','Right after','Future'],STAGE_LONG=['before the scam','right after the scam','a similar scam in the future'];
-let SIM=[],REAL=[],source='sim',dbMsg='';
-const over={victim:new Set(),helper:new Set()};
-function dataset(){return source==='sim'?SIM:source==='real'?REAL:SIM.concat(REAL)}
-
-// ---- the dip curve with superimposed individuals ----
-function dipCurve(rows,sel,path,opts={}){
-const W=820,H=330,pl=70,pr=230,pt=58,pb=66,iw=W-pl-pr,ih=H-pt-pb;
-const xs=[0.06,0.5,0.94].map(f=>pl+iw*f);
-const y=v=>pt+ih*(1-v/10);
-const c=(a,b)=>`C ${a[0]+(b[0]-a[0])*0.5} ${a[1]} ${a[0]+(b[0]-a[0])*0.5} ${b[1]} ${b[0]} ${b[1]}`;
-const pathOf=P=>`M ${P[0][0]} ${P[0][1]} ${c(P[0],P[1])} ${c(P[1],P[2])}`;
-const vals=stages.map((st,i)=>mean(rows.map(r=>overall(r.R,path)[i])));
-const P=vals.map((v,i)=>[xs[i],y(v==null?0:v)]);
-const comps=measuresFor(path).map(m=>({n:m[1],v:keys(m[0]).map(k=>mean(rows.map(r=>T(r.R,k))))}));
-let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(opts.label||'Trust journey')}" style="display:block">`;
-[[0.06,0.5,'the scam & discovery'],[0.5,0.94,'recovery, and what comes next']].forEach(b=>{s+=`<rect x="${pl+iw*b[0]}" y="${pt-10}" width="${iw*(b[1]-b[0])}" height="${ih+10}" fill="var(--grid)" opacity=".35"/><text x="${pl+iw*(b[0]+b[1])/2}" y="${pt+ih+32}" font-size="10.5" text-anchor="middle" fill="var(--ink-muted)" font-style="italic">${esc(b[2])} · not measured</text>`});
-[0,5,10].forEach(g=>{s+=`<line x1="${pl}" x2="${pl+iw}" y1="${y(g)}" y2="${y(g)}" stroke="var(--axis)" stroke-width="${g?1:1.5}" stroke-dasharray="${g?'3 4':''}"/>`});
-s+=`<text x="${pl-10}" y="${y(10)+4}" font-size="11" text-anchor="end" fill="var(--ink-muted)">higher trust</text><text x="${pl-10}" y="${y(0)+4}" font-size="11" text-anchor="end" fill="var(--ink-muted)">lower trust</text>`;
-const cl=[];
-comps.forEach(cp=>{if(cp.v.some(x=>x==null))return;const Q=cp.v.map((x,i)=>[xs[i],y(x)]);
-s+=`<path d="${pathOf(Q)}" fill="none" stroke="var(--ink-muted)" stroke-width="1" opacity=".55"><title>${esc(cp.n)}: ${cp.v.map(fmt1).join(' → ')}</title></path>`;
-cl.push({y:Q[2][1]+3.5,t:`${cp.n} ${fmt1(cp.v[2])}`,c:'var(--ink-muted)'})});
-const labels=[];
-sel.forEach(r=>{const v=overall(r.R,path);if(v.some(x=>x==null))return;const Q=v.map((x,i)=>[xs[i],y(x)]);
-s+=`<path d="${pathOf(Q)}" fill="none" stroke="var(--s1)" stroke-width="1.8" opacity=".75"><title>${esc(r.tester)}</title></path>`;
-Q.forEach((q,i)=>{s+=`<circle cx="${q[0]}" cy="${q[1]}" r="3" fill="var(--s1)"><title>${esc(r.tester)}, ${STAGE_X[i]}: ${fmt1(v[i])}</title></circle>`});
-labels.push({y:Q[2][1]+4,t:r.tester,c:'var(--s1)'})});
-if(rows.length){s+=`<path d="${pathOf(P)}" fill="none" stroke="var(--s2)" stroke-width="3.5" stroke-linecap="round"/>`;
-P.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="var(--s2)" stroke="var(--viz-surface)" stroke-width="2.5"/>`;
-const lx=p[0],ly=p[1]-22;s+=`<rect x="${lx-58}" y="${ly-26}" width="116" height="32" rx="8" fill="var(--viz-surface)" stroke="var(--line)"/><text x="${lx}" y="${ly-12}" font-size="10.5" text-anchor="middle" fill="var(--ink-2)">${STAGE_LONG[i]}</text><text x="${lx}" y="${ly+1}" font-size="13" font-weight="600" text-anchor="middle" fill="var(--ink)">${fmt1(vals[i])}</text>`;
-s+=`<text x="${p[0]}" y="${pt+ih+17}" font-size="12" text-anchor="middle" fill="var(--ink-2)">${STAGE_X[i]}</text>`});
-if(vals[1]<vals[0]&&vals[1]<vals[2])s+=`<text x="${P[1][0]}" y="${P[1][1]+36}" font-size="12" text-anchor="middle" fill="var(--s2)" font-style="italic">the dip: ${fmt1(vals[1]-vals[0])}</text>`}
-const all=cl.concat(labels).sort((a,b)=>a.y-b.y);for(let i=1;i<all.length;i++)if(all[i].y-all[i-1].y<11.5)all[i].y=all[i-1].y+11.5;
-all.forEach(l=>{s+=`<text x="${xs[2]+12}" y="${l.y}" font-size="10.5" fill="${l.c}">${esc(l.t.length>34?l.t.slice(0,33)+'…':l.t)}</text>`});
-return s+'</svg>';
-}
-
-function insights(rows,path){
-const n=rows.length,R=rows.map(r=>r.R),out=[];if(!n)return out;
-const m=k=>mean(R.map(x=>T(x,k)));
-const d=measuresFor(path).map(mm=>{const ks=keys(mm[0]);return {nm:mm[1],b:m(ks[0]),a:m(ks[1]),f:m(ks[2])}}).filter(x=>x.b!=null&&x.a!=null);
-const drop=d.slice().sort((x,y)=>(x.a-x.b)-(y.a-y.b))[0];
-if(drop)out.push([`Biggest hit: ${drop.nm}`,`${fmt1(drop.b)} before, ${fmt1(drop.a)} right after.`]);
-const notBack=d.filter(x=>x.f!=null&&x.f<x.b-0.5).map(x=>x.nm);
-out.push(notBack.length?[`Would still trust less than before a similar scam: ${notBack.join(', ')}`,`more than half a point below the pre-scam level.`]:['For every measure, trust in a future scam is back within half a point of before','']);
-const grown=d.filter(x=>x.f!=null&&x.f>x.b+0.5).map(x=>x.nm);
-if(grown.length)out.push([`Would trust more than before: ${grown.join(', ')}`,'']);
-const alone=R.filter(x=>!x.scam_involved||!x.scam_involved.some(c=>['2','3','4','5','6','7'].includes(c))).length;
-out.push([`${alone} of ${n} recovered with no person or institution involved`,'']);
-const rated=helpRows.map(h=>{const vals=R.map(x=>T(x,'ecohelp_'+h[0])).filter(v=>v!=null);return {n:h[2],k:vals.length,m:mean(vals)}}).filter(x=>x.k);
-if(rated.length){const best=rated.slice().sort((a,b)=>b.m-a.m)[0],worst=rated.slice().sort((a,b)=>a.m-b.m)[0];
-out.push([`Rated most helpful: ${best.n} (${fmt1(best.m)} of 5)`,worst.n!==best.n?`least helpful: ${worst.n} (${fmt1(worst.m)} of 5).`:''])}
-const q=R.filter(x=>openText(x.response_open)).length;out.push([`${q} of ${n} said what groups could do differently, in their own words`,'']);
-return out;
-}
-
-// ---- individual journey map ----
-const li=a=>a.length?'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'';
-const lane=(k,content,gapMsg)=>content?`<div class="lane"><div class="k">${esc(k)}</div>${content}</div>`:`<div class="lane gap"><div class="k">${esc(k)}</div>${esc(gapMsg||'Not captured')}</div>`;
-function journeyMap(r){
-const R=r.R,V=r.path==='victim',tr=k=>T(R,k);
-const aw=V?'scam_aware':'scam_aware_h';
-const groupsAware=labs(aw,R.scam_aware),groupsInv=labs(aw,R.scam_involved);
-const tl=i=>measuresFor(r.path).map(m=>`${m[1]}: ${fmt1(tr(keys(m[0])[i]))}`).join('<br>');
-const help=helpRows.filter(h=>R['ecohelp_'+h[0]]!=null).map(h=>`${h[2]}: ${lab('helpful',R['ecohelp_'+h[0]])}`);
-const traits=[['eco_responsetrait_first','traitsPos'],['eco_responsetrait_second','traitsPos'],['eco_responsetrait_last','traitsNeg'],['eco_responsetrait_secondtolast','traitsNeg']].filter(([k])=>R[k]).map(([k,m])=>`${k.replace('eco_responsetrait_','')}: ${labs(m,R[k]).join(', ')}`);
-const stagesV=[
-{t:'Before',w:'Life before the scam',lanes:[['What happened',`${V?'Respondent':'Victim'} was ${esc(lab('scam_age_victim',V?R.scam_age_victim:R.scam_ageofvictim_helper))} when the scam happened.${!V?' Respondent is a '+esc(lab('scam_helper_relationship',R.scam_helper_relationship)).toLowerCase()+' of the victim.':''}`],['People & institutions',null,'Survey does not ask about relationships before the scam'],['Trust (before)',tl(0)]]},
-{t:'The scam',w:'What happened',lanes:[['Type',li(labs('scam_victim_type',R.scam_victim_type).concat(R.scam_victim_type_t?[R.scam_victim_type_t]:[]))||null,'Scam type not answered'],['Timing',V?`Scams in the last 5 years: ${esc(lab('scam_start_victim',R.scam_start_victim))}. Discovered: ${esc(lab('scam_discover_victim',R.scam_discover_victim))}.`:`Scams helped with in the last 5 years: ${esc(lab('scam_time_helper',R.scam_time_helper))}.`],['How it unfolded',null,'Survey does not ask how the scam unfolded or how it was discovered']]},
-{t:'Who knew',w:'Disclosure',lanes:[['Aware of the scam',li(groupsAware)||null,'Not answered'],['Impact',li(labs('scam_outcome',R.scam_outcome).concat(R.scam_outcome_t?[R.scam_outcome_t]:[]))||null,'Not answered'],['Impact, in their words',openText(R.impact_open)?`<em>“${esc(openText(R.impact_open))}”</em>`:null,'Open-ended question skipped']]},
-{t:'Response & recovery',w:'Who helped, how well',lanes:[['Involved in recovery',li(groupsInv)||null,groupsAware.length?'Nobody involved, or not asked':'Not reached'],['Helpfulness',li(help)||null,'Helpfulness grid skipped: no group was involved'],['What they did, or did not do',li(traits)||null,'No response characteristics captured'],['Other positive impact',li(labs('ecohelp_other',R.ecohelp_other).concat(R.ecohelp_other_t?[R.ecohelp_other_t]:[]))||null,'Not answered'],['About the response',openText(R.ecohelp_additional)?`<em>“${esc(openText(R.ecohelp_additional))}”</em>`:null,'Open-ended question skipped'],['Trust (right after)',tl(1)]]},
-{t:'Looking ahead',w:'A similar scam in the future',lanes:[['Trust (future)',tl(2)],['What could be done differently',openText(R.response_open)?`<em>“${esc(openText(R.response_open))}”</em>`:null,'Open-ended question skipped'],['Follow-up',`Interview: ${esc(lab('yn',R.qual_willing))}${R.qual_dyad?`. Counterpart might join: ${esc(lab('yn',R.qual_dyad))}`:''}`]]}];
-return `<div class="map"><div class="stages">`+stagesV.map(s=>`<div class="stage"><div class="when">${esc(s.w)}</div><h4>${esc(s.t)}</h4>`+s.lanes.map(l=>lane(l[0],l[1],l[2])).join('')+`</div>`).join('')+`</div></div><div class="lanes-key"><span><i></i>Where the survey captured nothing for this person</span></div>`;
-}
-
-function journeyBlock(path,title,blurb){
-const rows=dataset().filter(r=>r.path===path),sel=rows.filter(r=>over[path].has(r.id));
-const n=rows.length,nsim=rows.filter(r=>r.sim).length;
-let h=`<section class="jour"><h2>${esc(title)}</h2><p class="sub">${esc(blurb)} ${n?`Aggregate of ${n} ${source==='both'?`(${nsim} sample, ${n-nsim} real)`:source==='sim'?'sample':'real'} responses: overall trust in orange (the mean of the ${measuresFor(path).length} trust measures), each measure as a thin grey line; superimposed surveys in blue.`:'No responses in this source yet.'}</p>`;
-if(!n)return h+`</section>`;
-h+=dipCurve(rows,sel,path,{label:title});
-h+=`<div class="chips"><span class="muted" style="font-size:.8rem;align-self:center">Superimpose:</span><button class="all" data-p="${path}" data-act="none">clear</button>`+rows.map(r=>`<button data-p="${path}" data-id="${r.id}" class="${over[path].has(r.id)?'on':''}${r.sim?'':' real'}" title="${esc(r.tester||'')}">${esc(r.tester||'#'+r.id)}</button>`).join('')+`</div>`;
-h+=`<ol class="ins">`+insights(rows,path).map(([a,b])=>`<li><b>${esc(a)}</b>${b?` <span class="muted">${esc(b)}</span>`:''}</li>`).join('')+`</ol>`;
-if(sel.length){const r=sel[sel.length-1];h+=`<div class="detail"><h3>${esc(r.tester)} <span class="muted" style="font-weight:400;font-size:.85rem">· ${r.sim?'sample':'real'} · #${r.id}</span></h3>${journeyMap(r)}</div>`}
-return h+`</section>`;
-}
-
-function draw(){
-const app=document.getElementById('app');
-let h=`<div class="ctl"><span class="seg">${[['sim',`Sample data (${SIM.length})`],['real',`Our responses (${REAL.length})`],['both','Both']].map(([k,l])=>`<button data-s="${k}" class="${source===k?'on':''}" ${k!=='sim'&&!REAL.length?'disabled':''}>${l}</button>`).join('')}</span>
-${dbMsg?`<span class="muted">${esc(dbMsg)}</span>`:''}</div>`;
-h+=journeyBlock('victim','The victim journey','Trust in one’s own judgment and in each group, before the scam, right after it, and if a similar scam happened in the future, for people scammed at 50 or older.');
-h+=journeyBlock('helper','The helper journey','The same three stages, for people who helped a victim recover in a personal capacity.');
-h+=`<p class="note">Sample data are 20 hypothetical responses written to be plausible and varied, labeled V01–V10 and H01–H10, in the ${esc(SPEC.meta.build)} format. Real responses appear under "Our responses" as soon as they are saved from the survey. The grey bands are stages the survey names but does not measure; the survey records trust at three stages only: ${esc(stageText.before)}, ${esc(stageText.after)}, ${esc(stageText.future)}.</p>`;
-app.innerHTML=h;
-app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{source=b.dataset.s;draw()});
-app.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(b.dataset.act==='none')over[p].clear();else{const id=+b.dataset.id;over[p].has(id)?over[p].delete(id):over[p].add(id)}draw()});
-}
-Promise.all([loadSim(),load().catch(e=>{dbMsg=e&&e.notReady?'Database not connected yet; real responses will appear here once it is.':'';return []})]).then(([sim,real])=>{SIM=sim;REAL=real;if(REAL.length)source='both';draw()});
-})();
+const J={"as_of":"2026-12-16","targets":[{"key":"self","label":"Own judgment","short":"Own judgment","sphere":"Self"},{"key":"victim","label":"The person they helped","short":"The person helped","sphere":"Victim"},{"key":"family","label":"Family","short":"Family","sphere":"Personal"},{"key":"friends","label":"Friends and other close people","short":"Friends","sphere":"Personal"},{"key":"bank","label":"Bank or financial institution","short":"Bank","sphere":"Institutional"},{"key":"law","label":"Law enforcement","short":"Law enforcement","sphere":"Institutional"},{"key":"tech","label":"Technology platform","short":"Tech platform","sphere":"Institutional"},{"key":"gov","label":"Government agency","short":"Government agency","sphere":"Institutional"}],"people":[{"k":"Person 1","t":"Victim","r":{"gov":[1,4,1],"self":[10,1,10]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 2","t":"Victim","r":{"friends":[8,5,8],"law":[2,7,10],"self":[10,3,1]},"note":"Own judgment: drops and does not recover."},{"k":"Person 3","t":"Victim","r":{"family":[8,5,5],"friends":[6,5,5],"self":[10,5,8],"tech":[4,1,1]},"note":"Own judgment: drops, then partly recovers."},{"k":"Person 4","t":"Victim","r":{"gov":[6,3,3],"law":[2,2,2],"self":[9,2,4]},"note":"Own judgment: drops, then partly recovers."},{"k":"Person 5","t":"Victim","r":{"bank":[10,1,1],"family":[5,5,5],"gov":[10,1,1],"law":[10,1,1],"self":[10,1,10],"tech":[10,1,1]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 6","t":"Victim","r":{"family":[10,2,2],"friends":[10,8,8],"gov":[7,4,4],"self":[9,5,8]},"note":"Own judgment: drops, then partly recovers."},{"k":"Person 7","t":"Victim","r":{"bank":[8,5,7],"family":[3,9,8],"friends":[8,9,8],"gov":[4,3,3],"law":[7,9,9],"self":[7,5,8],"tech":[4,4,4]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 8","t":"Victim","r":{"bank":[9,1,2],"family":[10,10,10],"friends":[10,10,10],"gov":[5,3,3],"law":[9,5,5],"self":[10,9,10]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 9","t":"Victim","r":{"bank":[7,6,7],"friends":[7,8,7],"gov":[5,6,7],"law":[5,6,6],"self":[7,5,9]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 10","t":"Victim","r":{"family":[10,1,3],"friends":[10,1,1],"self":[10,1,8]},"note":"Own judgment: drops, then partly recovers."},{"k":"Person 11","t":"Victim","r":{"bank":[9,7,7],"friends":[8,8,8],"law":[5,6,5],"self":[9,9,4]},"note":"Own judgment: drops and does not recover."},{"k":"Person 12","t":"Victim","r":{"family":[10,10,10],"gov":[10,3,3],"law":[8,2,1],"self":[10,5,10]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 13","t":"Victim","r":{"family":[8,1,5],"friends":[9,9,9],"self":[8,3,9]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 14","t":"Victim","r":{"bank":[8,1,1],"family":[8,3,3],"gov":[9,1,1],"law":[8,8,8],"self":[9,1,10]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 15","t":"Victim","r":{"bank":[6,10,10],"family":[10,3,10],"friends":[3,3,6],"gov":[6,8,8],"self":[6,3,6]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 16","t":"Victim","r":{"friends":[1,8,1],"gov":[10,1,1],"law":[10,1,1],"self":[10,1,1]},"note":"Own judgment: drops and does not recover."},{"k":"Person 17","t":"Victim","r":{"friends":[10,10,10],"gov":[1,1,1],"self":[10,7,10]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 18","t":"Victim","r":{"bank":[8,8,8],"gov":[8,3,4],"law":[10,4,4],"self":[8,6,8]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 19","t":"Victim","r":{"bank":[5,10,10],"family":[3,1,1],"friends":[9,9,9],"gov":[10,3,3],"law":[8,1,1],"self":[8,1,9]},"note":"Own judgment: drops, then fully recovers."},{"k":"Helper 1","t":"Helper","r":{"family":[7,6,7],"friends":[7,7,7],"self":[8,4,9],"tech":[5,5,6],"victim":[3,4,5]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 20","t":"Victim","r":{"friends":[7,7,5],"self":[9,2,10]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 21","t":"Victim","r":{"bank":[5,7,7],"family":[7,10,10],"friends":[8,9,9],"law":[7,3,4],"self":[8,3,1]},"note":"Own judgment: drops and does not recover."},{"k":"Person 22","t":"Victim","r":{"family":[8,5,3],"law":[3,5,4],"self":[8,1,9]},"note":"Own judgment: drops, then fully recovers."},{"k":"Helper 2","t":"Helper","r":{"bank":[10,8,8],"family":[10,10,10],"friends":[9,8,8],"gov":[5,1,1],"law":[9,2,2],"self":[10,10,10],"tech":[8,1,1],"victim":[9,1,1]},"note":"Own judgment: no drop."},{"k":"Person 23","t":"Victim","r":{"bank":[10,1,1],"law":[1,1,1],"self":[10,5,10],"tech":[1,1,1]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 24","t":"Victim","r":{"family":[9,6,9],"friends":[8,9,10],"gov":[10,10,9],"law":[10,10,9],"self":[9,2,10]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 25","t":"Victim","r":{"family":[10,10,10],"friends":[10,10,10],"law":[10,5,5],"self":[10,5,8]},"note":"Own judgment: drops, then partly recovers."},{"k":"Person 26","t":"Victim","r":{"bank":[3,4,4],"family":[5,8,9],"friends":[3,8,9],"gov":[5,8,9],"law":[5,3,3],"self":[7,1,9]},"note":"Own judgment: drops, then fully recovers."},{"k":"Helper 3","t":"Helper","r":{"bank":[5,2,5],"family":[1,8,8],"friends":[5,5,5],"gov":[8,1,1],"law":[8,2,2],"self":[10,10,10],"victim":[8,1,1]},"note":"Own judgment: no drop."},{"k":"Person 27","t":"Victim","r":{"bank":[8,2,2],"family":[4,4,5],"friends":[4,6,8],"gov":[5,8,8],"law":[4,8,8],"self":[10,2,8],"tech":[5,1,1]},"note":"Own judgment: drops, then partly recovers."},{"k":"Person 28","t":"Victim","r":{"bank":[8,3,2],"friends":[8,9,10],"gov":[3,1,1],"law":[3,2,2],"self":[10,2,9]},"note":"Own judgment: drops, then partly recovers."},{"k":"Person 29","t":"Victim","r":{"bank":[5,5,7],"family":[8,10,10],"friends":[5,10,10],"gov":[3,5,5],"self":[10,5,10]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 30","t":"Victim","r":{"family":[5,8,8],"self":[5,2,8]},"note":"Own judgment: drops, then fully recovers."},{"k":"Helper 4","t":"Helper","r":{"bank":[8,8,8],"friends":[7,7,8],"self":[8,7,8],"victim":[7,7,8]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 31","t":"Victim","r":{"family":[2,1,2],"friends":[8,1,1],"gov":[8,5,1],"law":[2,6,1],"self":[7,2,8]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 32","t":"Victim","r":{"bank":[8,8,8],"self":[8,7,9],"tech":[7,7,7]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 33","t":"Victim","r":{"bank":[10,6,8],"family":[5,6,5],"friends":[5,8,8],"gov":[6,6,6],"law":[10,10,10],"self":[9,2,10]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 34","t":"Victim","r":{"friends":[3,3,5],"self":[5,3,8]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 35","t":"Victim","r":{"bank":[9,9,7],"friends":[7,8,8],"gov":[9,9,9],"law":[8,4,4],"self":[8,6,7]},"note":"Own judgment: drops, then partly recovers."},{"k":"Person 36","t":"Victim","r":{"bank":[10,1,1],"friends":[4,1,2],"gov":[3,5,5],"law":[6,7,8],"self":[10,7,10],"tech":[10,1,1]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 37","t":"Victim","r":{"bank":[7,3,7],"friends":[3,1,1],"gov":[8,2,2],"law":[6,3,3],"self":[5,4,9]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 38","t":"Victim","r":{"bank":[9,5,5],"family":[10,7,7],"friends":[9,6,6],"gov":[6,5,5],"law":[7,6,5],"self":[10,3,3]},"note":"Own judgment: drops and does not recover."},{"k":"Person 39","t":"Victim","r":{"family":[5,5,8],"gov":[10,1,1],"law":[10,1,1],"self":[10,5,10]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 40","t":"Victim","r":{"friends":[6,7,8],"gov":[7,6,7],"self":[8,8,8]},"note":"Own judgment: no drop."},{"k":"Person 41","t":"Victim","r":{"family":[10,4,1],"friends":[3,2,1],"gov":[10,1,1],"law":[10,1,1],"self":[9,3,10]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 42","t":"Victim","r":{"bank":[3,2,2],"family":[6,7,8],"friends":[5,6,6],"gov":[10,3,2],"law":[7,2,2],"self":[7,3,8]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 43","t":"Victim","r":{"bank":[5,3,7],"family":[10,10,10],"gov":[5,5,5],"law":[5,5,7],"self":[10,1,10]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 44","t":"Victim","r":{"friends":[5,7,7],"gov":[5,5,2],"law":[10,10,10],"self":[8,3,10]},"note":"Own judgment: drops, then fully recovers."},{"k":"Helper 5","t":"Helper","r":{"family":[7,7,5],"self":[9,10,10],"victim":[8,4,6]},"note":"Own judgment: no drop."},{"k":"Person 45","t":"Victim","r":{"family":[5,4,4],"friends":[7,5,5],"law":[7,1,1],"self":[10,4,10]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 46","t":"Victim","r":{"friends":[7,5,5],"gov":[7,2,2],"self":[8,2,4]},"note":"Own judgment: drops, then partly recovers."},{"k":"Person 47","t":"Victim","r":{"bank":[10,1,7],"family":[4,10,7],"gov":[10,4,4],"law":[10,5,6],"self":[10,3,10],"tech":[10,1,3]},"note":"Own judgment: drops, then fully recovers."},{"k":"Helper 6","t":"Helper","r":{"bank":[1,3,1],"self":[8,9,10],"victim":[5,6,6]},"note":"Own judgment: no drop."},{"k":"Person 48","t":"Victim","r":{"self":[10,4,10]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 49","t":"Victim","r":{"bank":[7,2,1],"gov":[7,6,1],"law":[6,5,1],"self":[9,4,5],"tech":[6,5,3]},"note":"Own judgment: drops, then partly recovers."},{"k":"Person 50","t":"Victim","r":{"bank":[4,1,6],"friends":[10,10,10],"gov":[8,9,1],"self":[8,7,10]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 51","t":"Victim","r":{"friends":[10,10,10],"self":[9,9,10]},"note":"Own judgment: no drop."},{"k":"Person 52","t":"Victim","r":{"gov":[8,3,3],"law":[10,6,5],"self":[8,3,10]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 53","t":"Victim","r":{"bank":[9,9,9],"family":[7,7,7],"self":[8,6,7],"tech":[7,7,7]},"note":"Own judgment: drops, then partly recovers."},{"k":"Person 54","t":"Victim","r":{"bank":[8,6,7],"family":[5,5,8],"friends":[7,8,9],"gov":[7,2,1],"law":[6,5,4],"self":[8,6,10]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 55","t":"Victim","r":{"bank":[10,3,5],"friends":[8,5,7],"gov":[10,5,3],"law":[10,5,3],"self":[10,2,8],"tech":[9,1,1]},"note":"Own judgment: drops, then partly recovers."},{"k":"Person 56","t":"Victim","r":{"bank":[10,1,1],"gov":[10,10,10],"law":[10,2,10],"self":[10,1,6]},"note":"Own judgment: drops, then partly recovers."},{"k":"Person 57","t":"Victim","r":{"bank":[10,1,1],"friends":[7,5,5],"gov":[10,2,2],"law":[10,3,2],"self":[9,2,3],"tech":[10,3,3]},"note":"Own judgment: drops, then partly recovers."},{"k":"Person 58","t":"Victim","r":{"family":[10,5,5],"gov":[10,8,8],"law":[10,4,5],"self":[10,8,10]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 59","t":"Victim","r":{"bank":[4,4,4],"family":[8,5,7],"gov":[8,1,1],"law":[8,8,8],"self":[9,3,9]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 60","t":"Victim","r":{"bank":[8,7,7],"family":[10,10,10],"friends":[10,10,10],"gov":[9,7,7],"law":[10,8,7],"self":[9,8,10],"tech":[9,6,5]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 61","t":"Victim","r":{"bank":[9,2,6],"family":[9,9,10],"friends":[9,9,9],"gov":[9,7,6],"law":[8,8,5],"self":[8,4,9]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 62","t":"Victim","r":{"bank":[10,10,10],"friends":[6,10,10],"gov":[8,10,10],"law":[8,10,10],"self":[10,3,8]},"note":"Own judgment: drops, then partly recovers."},{"k":"Person 63","t":"Victim","r":{"family":[5,4,4],"gov":[3,3,1],"law":[3,3,3],"self":[10,3,6],"tech":[4,3,1]},"note":"Own judgment: drops, then partly recovers."},{"k":"Helper 7","t":"Helper","r":{"friends":[9,10,10],"gov":[9,10,10],"self":[8,8,9],"tech":[7,8,8],"victim":[9,8,9]},"note":"Own judgment: no drop."},{"k":"Person 64","t":"Victim","r":{"family":[10,10,9],"friends":[10,9,10],"gov":[8,2,1],"law":[10,10,10],"self":[10,7,10]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 65","t":"Victim","r":{"family":[7,2,2],"gov":[7,1,1],"self":[8,6,9]},"note":"Own judgment: drops, then fully recovers."},{"k":"Person 66","t":"Victim","r":{"bank":[10,2,5],"gov":[8,2,8],"self":[10,2,8]},"note":"Own judgment: drops, then partly recovers."},{"k":"Person 67","t":"Victim","r":{"bank":[9,4,3],"family":[9,4,7],"friends":[10,7,7],"gov":[8,3,3],"law":[8,3,2],"self":[9,5,8]},"note":"Own judgment: drops, then partly recovers."}]};
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f1=x=>(Math.round(x*10)/10).toFixed(1),sg=x=>{const r=Math.round(x*10)/10;return (r>0?'+':r<0?'\u2212':'')+Math.abs(r).toFixed(1)};
+const SCOL={Self:'var(--self)',Personal:'var(--pers)',Institutional:'var(--inst)',Victim:'var(--accent)'},ST=['Before','Right after','Future'];
+const tip=$('tip');document.addEventListener('mousemove',e=>{const m=e.target.closest('[data-tip]');if(!m){tip.style.display='none';return}tip.innerHTML=m.dataset.tip;tip.style.display='block';tip.style.left=Math.min(innerWidth-tip.offsetWidth-8,e.clientX+12)+'px';tip.style.top=(e.clientY+14)+'px'});
+let path='Victim',sel=null;
+const people=()=>J.people.filter(p=>p.t===path),targets=()=>J.targets.filter(t=>people().some(p=>p.r[t.key]));
+const series=k=>people().filter(p=>p.r[k]).map(p=>({p,v:p.r[k]})),mean=(a,i)=>a.reduce((s,x)=>s+x.v[i],0)/a.length;
+function table(heads,rows){return '<table><thead><tr>'+heads.map((h,i)=>`<th class="${i?'n':''}">${h}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>`<td class="${i?'n':''}">${c}</td>`).join('')+'</tr>').join('')+'</tbody></table>'}
+function avgChart(){const W=900,H=360,L=44,Rm=200,T=14,B=34,x=i=>L+i*(W-L-Rm)/2,y=v=>T+(10-v)*(H-T-B)/9;let s='';
+ for(let v=1;v<=10;v+=1)s+=`<line x1="${L}" x2="${W-Rm}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/>`+(v%2||v==10?`<text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`:'');
+ ['Before the scam','Right after','A similar situation in the future'].forEach((l,i)=>s+=`<text x="${x(i)}" y="${H-10}" text-anchor="${i==0?'start':i==2?'end':'middle'}" class="lab">${l}</text>`);
+ const rows=targets().map(t=>{const a=series(t.key);return {t,n:a.length,m:[0,1,2].map(i=>mean(a,i))}}).filter(r=>r.n>=3).sort((a,b)=>b.m[2]-a.m[2]);let last=-99;
+ rows.forEach(r=>{const c=SCOL[r.t.sphere];s+=`<polyline fill="none" stroke="${c}" stroke-width="${r.t.key==='self'?3:2}" stroke-linejoin="round" points="${r.m.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;r.m.forEach((v,i)=>s+=`<circle class="mark" cx="${x(i)}" cy="${y(v)}" r="5" fill="${c}" stroke="var(--surface)" stroke-width="2" data-tip="<b>${esc(r.t.label)}</b><br>${ST[i]}: ${f1(v)} of 10<br>${r.n} people"/>`);
+  let yy=Math.max(y(r.m[2]),last+15);last=yy;s+=`<line x1="${x(2)+6}" x2="${x(2)+14}" y1="${y(r.m[2])}" y2="${yy}" stroke="var(--axis)"/><text x="${x(2)+18}" y="${yy+4}" class="lab">${esc(r.t.short)} <tspan class="val">${f1(r.m[2])}</tspan> (n ${r.n})</text>`});
+ $('c_avg').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img">${s}</svg>`;
+ $('t_avg').innerHTML=table(['Trusted party','People','Before','Right after','Future','Future vs before'],targets().map(t=>{const a=series(t.key),m=[0,1,2].map(i=>mean(a,i));return [esc(t.label),a.length,f1(m[0]),f1(m[1]),f1(m[2]),sg(m[2]-m[0])]}))}
+function panel(t){const a=series(t.key),W=300,H=200,L=26,Rm=14,T=10,B=24,x=i=>L+i*(W-L-Rm)/2,y=v=>T+(10-v)*(H-T-B)/9,c=SCOL[t.sphere],op=a.length>30?.16:a.length>12?.28:.45;let s='';
+ [1,4,7,10].forEach(v=>s+=`<line x1="${L}" x2="${W-Rm}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`);
+ ST.forEach((l,i)=>s+=`<text x="${x(i)}" y="${H-6}" text-anchor="${i==0?'start':i==2?'end':'middle'}">${l}</text>`);
+ if($('showind').checked||sel!=null)a.forEach(o=>{const pts=o.v.map((v,i)=>x(i)+','+y(v)).join(' '),on=sel===o.p.k;if(!$('showind').checked&&!on)return;
+  s+=`<polyline class="ind${on?' sel':''}" data-k="${o.p.k}" stroke="${c}" opacity="${op}" points="${pts}"/><polyline class="hit" data-k="${o.p.k}" points="${pts}" data-tip="<b>${esc(o.p.k)}</b> · ${esc(t.short)}<br>${o.v.join(' \u2192 ')}"/>`});
+ const m=[0,1,2].map(i=>mean(a,i));if(a.length>=3&&sel==null)s+=`<polyline fill="none" stroke="${c}" stroke-width="3.5" stroke-linejoin="round" points="${m.map((v,i)=>x(i)+','+y(v)).join(' ')}" style="pointer-events:none"/>`+m.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="${c}" stroke="var(--surface)" stroke-width="2" style="pointer-events:none"/>`).join('');
+ const back=a.filter(o=>o.v[2]>=o.v[0]).length;
+ return `<div class="panel"><h3>${esc(t.label)}</h3><p>${a.length} ${a.length==1?'person':'people'}. Average ${m.map(f1).join(' \u2192 ')}. ${back} of ${a.length} end at or above where they started.</p><svg viewBox="0 0 ${W} ${H}" class="${sel!=null?'dim':''}" role="img">${s}</svg></div>`}
+function pick(){if(sel==null){$('pick').innerHTML='';return}const p=J.people.find(q=>q.k===sel);
+ $('pick').innerHTML=`<div class="pick"><b>${esc(p.k)}</b><span class="sub"> ${esc(p.note)}</span><button id="clr">Clear</button>`+table(['Trusted party','Before','Right after','Future','Future vs before'],J.targets.filter(t=>p.r[t.key]).map(t=>[esc(t.label)].concat(p.r[t.key]).concat([sg(p.r[t.key][2]-p.r[t.key][0])])))+'</div>';
+ $('clr').onclick=()=>{sel=null;draw()}}
+function draw(){const n=people().length;
+ $('seg').innerHTML=['Victim','Helper'].map(k=>`<button data-p="${k}" class="${path===k?'on':''}">${k==='Victim'?'People who were scammed':'Helpers'} (${J.people.filter(p=>p.t===k).length})</button>`).join('');
+ $('avg_t').textContent=path==='Victim'?'The average journey of people who were scammed':'The average journey of helpers';
+ $('leg').innerHTML=[['Self','Own judgment'],['Personal','Family and friends'],['Institutional','Banks, law enforcement, platforms, agencies']].concat(path==='Helper'?[['Victim','The person they helped']]:[]).map(l=>`<span><i style="background:${SCOL[l[0]]}"></i>${l[1]}</span>`).join('');
+ $('grid_sub').textContent=(path==='Helper'?`Only ${n} helpers answered, so read these as individual stories, not as a pattern. `:'')+'One chart per trusted party. Thin lines are people; the thick line is their average.';
+ avgChart();$('grid').innerHTML=targets().map(panel).join('');pick()}
+$('seg').onclick=e=>{const b=e.target.closest('button');if(b){path=b.dataset.p;sel=null;draw()}};$('showind').onchange=draw;
+$('grid').onclick=e=>{const h=e.target.closest('.hit');if(h){sel=sel===h.dataset.k?null:h.dataset.k;draw()}};
+$('stamp').textContent=`${J.people.length} completed surveys. Data as of ${J.as_of}. The survey is still open, so this page will change.`;
+draw();
 </script>
+<style>nav{top:44px}</style><script src="/nav.js"></script>
 </body>
 </html>
