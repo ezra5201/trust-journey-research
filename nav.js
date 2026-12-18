@@ -22,6 +22,14 @@ const bar=document.createElement('div');bar.id='gnav';
 bar.innerHTML=`<a class="brand" href="/">Trust Journey</a>`+items.map(([h,n])=>`<a class="tab ${path===h?'on':''}" href="${h}">${n}</a>`).join('');
 document.body.prepend(bar);
 document.body.classList.add('has-gnav');
+// "Last updated" line under the page title, from <meta name="last-updated"> (set by report/stamp.py), in four time zones.
+const lu=document.querySelector('meta[name="last-updated"]'),h1=document.querySelector('h1');
+if(lu&&h1&&!isNaN(new Date(lu.content))){const d=new Date(lu.content);
+ const f=(tz,l)=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(d).replace(',','')+' '+l;
+ const el=document.createElement('p');el.id='last-updated';
+ el.style.cssText='margin:4px 0 10px;font-size:13px;line-height:1.5;color:var(--ink2,var(--muted,#5b6765))';
+ el.innerHTML='<b style="font-weight:600">Last updated:</b> '+[['Europe/London','UK'],['America/Los_Angeles','PT'],['America/New_York','ET'],['America/Chicago','CT']].map(z=>'<span style="white-space:nowrap">'+f(z[0],z[1])+'</span>').join(' \u00b7 ');
+ h1.insertAdjacentElement('afterend',el)}
 if(!onSurvey)return;
 // Survey: slide up after a short pause; reveal when the pointer reaches the top edge, or on keyboard focus.
 const hot=document.createElement('div');hot.id='gnav-hot';document.body.prepend(hot);

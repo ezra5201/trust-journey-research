@@ -9,3 +9,5 @@ Source of trustjourney.artandtech.dev. Vercel deploys every push to `main`.
 - `analysis.html`: the analysis of the real survey responses, open without a password since 2026-12-18 at the owner's request. It is the public build (`report/build.py --public`): no response IDs. The version with IDs stays in the private Claude artifact.
 
 Everything in this repo outside `api/` is published as a public file. Never commit response data, exports, or the private build of the analysis (the one with response IDs) here.
+
+Each page shows a "Last updated" line under its title in UK, PT, ET and CT time. `nav.js` reads it from `<meta name="last-updated">`; set it with `report/stamp.py PAGE.html` (pipeline) whenever a page's content changes.
