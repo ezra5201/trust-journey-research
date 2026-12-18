@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trust Journey Study</title>
-<meta name="description" content="Team workspace for the scam experience survey: take the survey, review the analysis, read individual journeys.">
+<meta name="description" content="Team workspace for the scam experience survey: read the survey as fielded, review the analysis, read individual journeys.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/site.css">
@@ -39,7 +39,7 @@
 </head>
 <body>
 <div class="wrap">
-<div class="tag">Team workspace · October 27 build</div>
+<div class="tag">Team workspace · updated December 18, 2026</div>
 <div class="hero">
 <h1>Scam Experience: The Trust Journey &amp; Ecosystem</h1>
 <p>Understanding the impact of scams on our communities, and how trust in one's own judgment and in people and institutions changes before a scam, right after it, and looking ahead.</p>
@@ -47,15 +47,15 @@
 
 <div class="actions">
 <a class="act primary" href="/survey">
-<div class="k">Respondent</div>
-<h2>Start Survey</h2>
-<p>About 10 to 15 minutes. You can save and continue later from the same device. Take it as a scam victim or as someone who helped a victim recover.</p>
-<div class="go">Begin →</div>
+<div class="k">Research team</div>
+<h2>The Survey</h2>
+<p>The questionnaire as fielded on QuestionPro: every screen in order, with its wording, answer options and how many respondents were shown it. For reading only.</p>
+<div class="go">Read the survey →</div>
 </a>
 <a class="act" href="/analysis">
 <div class="k">Research team</div>
 <h2>Survey Analysis</h2>
-<p>Live summary of all saved responses, question by question in survey order: who answered, scam types, who knew and who helped, how helpful each group was, and how trust moved across the three stages.</p>
+<p>Results from the completed surveys: how trust moved across the three stages, who was informed and how helpful each group was, what made a response helpful, and what it means for the interviews.</p>
 <div class="go">Open analysis →</div>
 </a>
 <a class="act" href="/journeys">
@@ -67,29 +67,13 @@
 </div>
 
 <section class="memo" id="build">
-<h2>This build: the October 26 draft, word for word</h2>
-<p class="when">Updated October 27 from "S&amp;T Survey Draft (current version)", dated October 26, 2026.</p>
-<p>The survey text is taken from the document character for character, typos included, so what testers see is what the document says. A fidelity check compares every on-screen question, option, grid row and instruction against the document before each deploy; the current build passes with zero deviations. Earlier test responses (October 23 build) are kept in the database but no longer shown, since the questions changed.</p>
-<p><b>What changed from the October 23 build.</b> Eligibility questions (birth year, state) now come first; the "trust today" questions are gone; trust is rated at three stages instead (before the scam, right after, and if a similar scam happened in the future), for one's own judgment and for each group; the scam-count and discovery questions are reworded; ranking is replaced by a helpfulness rating per group, with "why helpful / why not helpful" follow-ups for the top two and bottom two; three open-ended questions instead of one; employment and marital status are asked on the victim path only; interview contact asks for first name and e-mail; a deletion code is shown on the consent and end screens.</p>
-<details><summary>Spots where the document needed a reading (for Katie)</summary>
-<table>
-<tr><th>Where</th><th>In the document</th><th>Built as</th></tr>
-<tr><td>scam_involved, ecohelp_other</td><td>"in yourthe scam recovery process" (merged tracked change)</td><td>"in your scam recovery process"</td></tr>
-<tr><td>employ, marstat</td><td>"#Ask of victim pathall"</td><td>victim path only</td></tr>
-<tr><td>ecohelp_other</td><td>appears twice</td><td>asked once, under "Other respondents"</td></tr>
-<tr><td>race</td><td>"#Single choice" but "Select all that apply"</td><td>select all</td></tr>
-<tr><td>scam_age_victim</td><td>"#Add parenthetical wording" with no text given</td><td>no parenthetical</td></tr>
-<tr><td>age</td><td>terminate on "Prefer not to say"</td><td>as the document says (the Oct 25 test build allowed it)</td></tr>
-<tr><td>eligible helper</td><td>cites [scam_repeat_helper], which no longer exists</td><td>ignored</td></tr>
-<tr><td>bottom-rated traits, item 9</td><td>"Did not connect make connections to other sources of help"</td><td>"Did not make connections to other sources of help"</td></tr>
-<tr><td>path intro, qual_dyad</td><td>stray "]" characters</td><td>dropped</td></tr>
-<tr><td>typos</td><td>"eligibilty", "e.g.,fake", "There are no risk", "February 14. 2027", "2)You are having", "What is your gender" (no ?)</td><td>reproduced as written</td></tr>
-</table>
-</details>
+<h2>What is on this site now</h2>
+<p class="when">Updated December 18, 2026.</p>
+<p>All three pages are built from the QuestionPro survey that went into the field on November 16, 2026. The October test survey that used to run on this site, and its sample responses, have been retired. Respondents take the survey on QuestionPro, not here.</p>
 </section>
 
 <div class="notes">
-Analysis and Journeys are for the research team; please do not share those links with respondents. Responses are stored in the team's Neon database and reported only in combined or anonymized form. Questions: <a href="mailto:KVogtmann@GamanInsights.com">KVogtmann@GamanInsights.com</a>.
+Analysis and Journeys are for the research team; please do not share those links with respondents. These pages show combined results only: no names, contact details or response IDs. Questions: <a href="mailto:KVogtmann@GamanInsights.com">KVogtmann@GamanInsights.com</a>.
 </div>
 </div>
 </body>

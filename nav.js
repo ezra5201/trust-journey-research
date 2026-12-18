@@ -2,7 +2,7 @@
 (function(){
 const path=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/';
 const items=[['/','Home'],['/survey','Survey'],['/analysis','Analysis'],['/journeys','Journeys']];
-const onSurvey=path==='/survey';
+const onSurvey=false; // the survey page is now a read-only reference, so the bar stays visible
 const css=`
 #gnav{position:fixed;top:0;left:0;right:0;z-index:50;height:44px;display:flex;align-items:center;gap:4px;padding:0 max(16px,calc((100vw - 960px)/2));
 background:var(--card,#fff);border-bottom:1px solid var(--line,#d9dfdc);box-shadow:0 1px 6px rgba(0,0,0,.06);font-family:var(--body,system-ui,sans-serif);font-size:.9rem;
